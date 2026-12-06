@@ -7,7 +7,10 @@
 // With --network hedera it runs on the Hedera TESTNET instead: contracts via the Hashio JSON-RPC
 // relay (chain 296) and every round published to an HCS topic (the public price tape).
 //
-// Usage: node apps/sim/demo.mjs [--scenario scripted-cartel|competitive] [--rounds 24] [--seed 7] [--rejected] [--network anvil|hedera]
+// With --network tachi it runs on Tachi Bitcoin SIGNET (an EVM on Bitcoin) with the key in
+// .keys/tachi-signet.json (see `npm run tachi:key`).
+//
+// Usage: node apps/sim/demo.mjs [--scenario scripted-cartel|competitive] [--rounds 24] [--seed 7] [--rejected] [--network anvil|hedera|tachi]
 import { formatEther } from "viem";
 import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -95,6 +98,19 @@ if (network === "hedera") {
   tape = await H.createTape({ operatorId: env.HEDERA_OPERATOR_ID, operatorKeyHex: keyHex, memo: `Cartel Watch TAPE ${ROOT} ${scenario}` });
   console.log(`HCS TAPE topic ${tape.topicId}\n     ${links.topic(tape.topicId)}\n`);
   stop = () => { try { tape.close(); } catch {} };
+} else if (network === "tachi") {
+  const T = await import("./tachi.mjs");
+  const key = T.loadTachiKey();
+  links = { tx: T.tachiscan.tx, contract: T.tachiscan.address };
+  chain = new T.TachiChain(key, ROOT, printer);
+  const { total } = await chain.spendable();
+  console.log(`Cartel Watch demo — scenario=${scenario} rounds=${rounds} seed=${seed}`);
+  console.log(`Tachi Bitcoin SIGNET: ${T.TACHI_SIGNET_RPC} (EVM, Cancun, 1M gas cap per tx).`);
+  console.log(`Key ${chain.pubKey} (EVM ${chain.me}) is deployer, guardian and watchdog; ${total} sats spendable. Sellers are scripted; trades are simulated off-chain.\n`);
+  if (total < 5_000n) {
+    console.error(`Not enough sats on Tachi Signet (${total}). Fund x-only pubkey ${chain.pubKey} first — see README "Run it on Tachi Signet".`);
+    process.exit(1);
+  }
 } else {
   const { proc, url } = await startAnvil();
   stop = () => { try { proc.kill(); } catch {} };
@@ -141,7 +157,7 @@ try {
     const c = await chain.expectRevert("watchdog", "fileVerdict", [chain.marketId, chain.addr("delta"), 3, 500, `0x${"00".repeat(32)}`, 1n, 2n]);
     console.log(`  verdict with no evidence hash → reverted: ${c.error}`);
     // On Hedera one operator key is both guardian and watchdog, so use a seller address as the non-guardian.
-    const nonGuardian = chain.kind === "hedera" ? "atlas" : "watchdog";
+    const nonGuardian = chain.kind === "hedera" || chain.kind === "tachi" ? "atlas" : "watchdog";
     const d = await chain.expectRevert(nonGuardian, "approveCase", [`0x${"22".repeat(32)}`]);
     console.log(`  ${nonGuardian === "atlas" ? "a seller approves a slash" : "watchdog approves its own slash"} → reverted: ${d.error}`);
     rejected.push(
@@ -150,6 +166,13 @@ try {
       { call: "verdict with zero evidence hash", error: c.error },
       { call: nonGuardian === "atlas" ? "a seller approves a slash" : "watchdog approves its own slash", error: d.error },
     );
+    if (chain.kind === "tachi") {
+      // Tachi's brief asks for one allowed and one rejected action ON-CHAIN, so send one real
+      // transaction the contract rejects (it is applied and charged, and shows on the explorer).
+      const r = await chain.sendRejected("fileVerdict", [chain.marketId, chain.addr("atlas"), 3, 9000, ev, 1n, 2n], "fileVerdict 90% slash");
+      console.log(`  on-chain: watchdog sends a 90% slash → status ${r.status}, ${r.error}  ${links.tx(r.hash)}`);
+      rejected.push({ call: "on-chain tx: watchdog files a 90% slash", error: r.error, status: r.status, tx: r.hash, link: links.tx(r.hash) });
+    }
   }
   if (outFile) {
     const v = res.watchdog.verdict;
@@ -195,6 +218,25 @@ try {
     console.log(`HCS tape     ${links.topic(tape.topicId)}`);
     console.log(`Written to ${f}`);
     console.log(`\n${chain.txs.length} transactions sent on Hedera testnet.`);
+  } else if (chain.kind === "tachi") {
+    const dep = {
+      network: "tachi-signet", chainId: "0x54434849", rpc: "https://rpc-signet.tachibtc.com", recordedAt: new Date().toISOString(),
+      scenario, rounds, seed,
+      note: "One Tachi key is deployer, guardian and watchdog. Seller addresses are placeholders; sellers are scripted and trades are simulated off-chain.",
+      key: { xOnlyPubKey: chain.pubKey, evm: chain.me },
+      contracts: {
+        CWBond: { address: chain.bond.address, explorer: links.contract(chain.bond.address) },
+        CartelCourt: { address: chain.court.address, explorer: links.contract(chain.court.address) },
+      },
+      cases, finalState, rejected,
+      txs: chain.txs.map((t) => ({ what: t.what, hash: t.hash, gas: String(t.gas), explorer: links.tx(t.hash) })),
+    };
+    mkdirSync("deployments", { recursive: true });
+    const f = `deployments/tachi-signet${scenario === "scripted-cartel" ? "" : `-${scenario}`}.json`;
+    writeFileSync(f, JSON.stringify(dep, null, 2));
+    console.log(`\nCartelCourt  ${links.contract(chain.court.address)}`);
+    console.log(`Written to ${f}`);
+    console.log(`${chain.txs.length} transactions sent on Tachi Signet.`);
   } else {
     console.log(`\n${chain.txs.length} transactions sent. Anvil stopped.`);
   }
