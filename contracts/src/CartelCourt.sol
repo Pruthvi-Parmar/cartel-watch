@@ -51,9 +51,9 @@ contract CartelCourt {
     address public compensationPool;
     uint256 public caseCount;
 
-    mapping(bytes32 => Market) public markets;
-    mapping(bytes32 => mapping(address => License)) public licenses;
-    mapping(bytes32 => Case) public cases;
+    mapping(bytes32 => Market) internal markets;
+    mapping(bytes32 => mapping(address => License)) internal licenses;
+    mapping(bytes32 => Case) internal cases;
 
     error NotGuardian();
     error NotWatchdog();

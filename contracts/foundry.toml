@@ -5,3 +5,4 @@ libs = ["lib"]
 evm_version = "cancun"   # Tachi signet runs Cancun rules
 optimizer = true
 optimizer_runs = 200
+via_ir = true
