@@ -12,13 +12,17 @@
     "demo": "node apps/sim/demo.mjs --scenario scripted-cartel --rounds 24 --rejected",
     "demo:control": "node apps/sim/demo.mjs --scenario competitive --rounds 24",
     "web": "python3 -m http.server 8000",
-    "demo:hedera": "node apps/sim/demo.mjs --network hedera --scenario scripted-cartel --rounds 24 --rejected"
+    "demo:hedera": "node apps/sim/demo.mjs --network hedera --scenario scripted-cartel --rounds 24 --rejected",
+    "tachi:key": "node apps/sim/tachi-key.mjs",
+    "demo:tachi": "node apps/sim/demo.mjs --network tachi --scenario scripted-cartel --rounds 24 --rejected"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
     "@hashgraph/sdk": "^2.81.0",
+    "@noble/curves": "^2.4.0",
+    "@tachibtc/tachi-sdk-ts": "^0.3.0",
     "viem": "^2.58.10"
   }
 }
