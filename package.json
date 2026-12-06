@@ -14,12 +14,18 @@
     "web": "python3 -m http.server 8000",
     "demo:hedera": "node apps/sim/demo.mjs --network hedera --scenario scripted-cartel --rounds 24 --rejected",
     "tachi:key": "node apps/sim/tachi-key.mjs",
-    "demo:tachi": "node apps/sim/demo.mjs --network tachi --scenario scripted-cartel --rounds 24 --rejected"
+    "demo:tachi": "node apps/sim/demo.mjs --network tachi --scenario scripted-cartel --rounds 24 --rejected",
+    "ens:key": "node apps/sim/ens-cli.mjs key",
+    "ens:setup": "node apps/sim/ens-cli.mjs setup",
+    "ens:status": "node apps/sim/ens-cli.mjs status",
+    "ens:prove-scope": "node apps/sim/ens-cli.mjs prove-scope",
+    "demo:ens": "ENS_ROOT_NAME=${ENS_ROOT_NAME:-pruthvi.eth} node apps/sim/demo.mjs --scenario scripted-cartel --rounds 24 --rejected --ens"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@ensdomains/ensjs": "^5.4.0",
     "@hashgraph/sdk": "^2.81.0",
     "@noble/curves": "^2.4.0",
     "@tachibtc/tachi-sdk-ts": "^0.3.0",
