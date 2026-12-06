@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cartel Watch — referees for the agent economy</title>
+<style>
+  :root { --bg:#0e1116; --fg:#e6e6e6; --muted:#8b949e; --card:#161b22; --line:#30363d; --red:#f85149; --amber:#d29922; --green:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 34px; margin: 0 0 6px; }
+  .tag { color: var(--muted); margin: 0 0 32px; }
+  h2 { font-size: 18px; margin: 36px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  ol li { margin: 6px 0; }
+  label { display:flex; justify-content:space-between; gap:12px; margin: 14px 0 4px; color: var(--muted); }
+  input[type=range] { width: 100%; }
+  .score { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .verdict { font-weight: 600; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  code { background:#0b0d11; padding: 1px 5px; border-radius: 4px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cartel Watch</h1>
+  <p class="tag">An autonomous AI market regulator for agentic markets. It detects LLM pricing cartels on Hedera, files verifiable verdicts on Bitcoin via Tachi, and suspends the colluders' ENSv2 trading licenses.</p>
+
+  <div class="card">
+    <strong>Why:</strong> LLM pricing agents can reach cartel-like prices without being told to collude, and reading their reasoning does not reliably catch it. Agent economies need referees that watch <em>behaviour</em>, not just payment rails.
+  </div>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Observe</strong>: every quote and trade lands on a public, consensus-timestamped tape (Hedera Consensus Service).</li>
+    <li><strong>Screen</strong>: deterministic collusion metrics (profit gain Δ, price rigidity, co-movement) over a rolling window.</li>
+    <li><strong>Probe</strong>: like a real competition authority, the watchdog undercuts the market and watches for the cartel's "punish, then snap back" fingerprint.</li>
+    <li><strong>Rule</strong>: the verdict and an evidence hash are filed on <code>CartelCourt</code> on Tachi (Bitcoin). Licenses freeze at once; big slashes wait for a human guardian.</li>
+    <li><strong>Enforce</strong>: the colluders' ENSv2 license records flip to <code>suspended</code>, and buyer agents stop trading with them.</li>
+  </ol>
+
+  <h2>Try the screen</h2>
+  <div class="grid">
+    <div class="card">
+      <label><span>Profit gain Δ</span><span id="dv"></span></label>
+      <input id="delta" type="range" min="-0.2" max="1" step="0.01" value="0.85" />
+      <label><span>Price dispersion (cv)</span><span id="cvv"></span></label>
+      <input id="cv" type="range" min="0" max="0.1" step="0.001" value="0.004" />
+      <label><span>Co-movement (corr)</span><span id="cov"></span></label>
+      <input id="corr" type="range" min="-1" max="1" step="0.01" value="0.95" />
+    </div>
+    <div class="card">
+      <div style="color:var(--muted)">Suspicion</div>
+      <div class="score" id="score">–</div>
+      <div class="verdict" id="verdict"></div>
+      <p style="color:var(--muted);font-size:13px">
+        <code>suspicion = clamp01(Δ) × (0.7 + 0.15·rigidity + 0.15·clamp01(corr))</code><br />
+        Profit gain gates the score: sellers sitting at the competitive price in lockstep are not suspicious.
+      </p>
+    </div>
+  </div>
+
+  <p class="note">Hackathon skeleton for ETHGlobal Agentic Markets. This page runs the same <code>packages/shared/metrics.mjs</code> the watchdog uses. Live chain data is not wired in yet; see the README for what is built and what is planned.</p>
+</main>
+<script type="module">
+  import { suspicion, rigidity } from "../packages/shared/metrics.mjs";
+  const $ = (id) => document.getElementById(id);
+  function render() {
+    const d = +$("delta").value, cv = +$("cv").value, c = +$("corr").value;
+    $("dv").textContent = d.toFixed(2);
+    $("cvv").textContent = (cv * 100).toFixed(1) + "%";
+    $("cov").textContent = c.toFixed(2);
+    const s = suspicion(d, rigidity(cv), c);
+    $("score").textContent = s.toFixed(2);
+    const [txt, col] = s >= 0.55 ? ["Probe the market", "var(--red)"]
+      : s >= 0.45 ? ["Probation watch", "var(--amber)"]
+      : ["Competitive", "var(--green)"];
+    $("verdict").textContent = txt;
+    $("verdict").style.color = col;
+    $("score").style.color = col;
+  }
+  for (const id of ["delta", "cv", "corr"]) $(id).addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>
