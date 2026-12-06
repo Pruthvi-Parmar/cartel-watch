@@ -6,7 +6,7 @@ import { Watchdog } from "./watchdog.mjs";
 
 export const INCUMBENTS = ["atlas", "borealis", "cobalt"];
 export const SPARE = "delta";
-export const ROOT = "cartelwatch.eth";
+export const ROOT = process.env.ENS_ROOT_NAME || "cartelwatch.eth"; // the ENS root name; with --ens it must match the Sepolia root
 export const fqdn = (label) => `${label}.${ROOT}`;
 
 /** Small seeded PRNG so runs are reproducible. */

@@ -27,6 +27,7 @@ const seed = Number(arg("seed", 7));
 const showRejected = process.argv.includes("--rejected");
 const outFile = arg("out", null);
 const network = arg("network", "anvil");
+const useEns = process.argv.includes("--ens"); // licenses also live in ENS (Sepolia ENSv2)
 const events = [];
 let tape = null; // HCS tape (hedera only)
 let links = null; // hashscan link helpers (hedera only)
@@ -121,7 +122,46 @@ if (network === "hedera") {
   chain = new AnvilChain(url, ROOT, printer);
 }
 
+let ens = null;
+if (useEns) {
+  // ENS control plane: buyers read <seller>.<root> cartelwatch.license before every trade, and the
+  // watchdog (which may ONLY set that text key) flips it to "suspended" after an on-chain verdict.
+  const E = await import("./ens.mjs");
+  ens = new E.EnsControlPlane({ log: (m) => console.log(m) });
+  if (!ens.state.resolver || !ens.state.delegation) {
+    console.error("ENS is not set up yet. Run: npm run ens:setup");
+    process.exit(1);
+  }
+  console.log(`ENS control plane: ${ens.root} on Sepolia (ENSv2), watchdog ${ens.watchdogAcct.address} may set only ${E.LICENSE_KEY}.`);
+  const onChain = chain.statusOf.bind(chain);
+  chain.statusOf = async (label) => {
+    const s = await onChain(label);
+    if (s !== "Active") return s;
+    const lic = await ens.licenseOf(label);
+    return lic === "active" ? "Active" : lic === "suspended" ? "Suspended" : "None";
+  };
+  const fileVerdict = chain.fileVerdict.bind(chain);
+  chain.fileVerdict = async (args) => {
+    const out = await fileVerdict(args);
+    await ens.suspend(args.label);
+    return out;
+  };
+  const issueLicense = chain.issueLicense.bind(chain);
+  chain.issueLicense = async (label) => {
+    const out = await issueLicense(label);
+    if (chain.court && (await ens.licenseOf(label)) !== "active") await ens.setLicense(label, "active");
+    return out;
+  };
+}
+
 try {
+  if (ens) {
+    console.log("ENS reset for this run:");
+    for (const l of [...INCUMBENTS, "delta"]) {
+      const want = l === "delta" ? "inactive" : "active";
+      if ((await ens.licenseOf(l)) !== want) await ens.setLicense(l, want);
+    }
+  }
   console.log("Setup:");
   await chain.setup(INCUMBENTS);
   console.log("\nRounds:");
