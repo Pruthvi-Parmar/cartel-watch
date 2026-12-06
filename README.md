@@ -76,7 +76,7 @@ Guardrails: 90% slash → SlashExceedsCap(9000 > 5000); seller files verdict →
             zero evidence hash → NoEvidence; watchdog approves its own slash → NotGuardian
 ```
 
-The competitive control run stays at suspicion ≤ 0.02, launches no probe and files nothing.
+The competitive control run stays at suspicion ≤ 0.02, launches no probe and files nothing. A third scenario, `sticky-high` (prices held high but no retaliation), does trigger a probe, but the policy finds no punish-then-revert signature and suspends nobody: high prices alone are not enough.
 
 ## What is mocked / off-chain
 
