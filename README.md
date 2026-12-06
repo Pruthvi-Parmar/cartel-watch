@@ -27,6 +27,26 @@ End state read from the contract: atlas, borealis, cobalt `Suspended`; delta `Ac
 
 On testnet one funded operator account (`0.0.11764797`) acts as deployer, guardian and watchdog; the seller and pool addresses are placeholders that never sign. Contracts go through the Hashio JSON-RPC relay (chain 296); the tape uses `@hashgraph/sdk` (`TopicCreateTransaction`, `TopicMessageSubmitTransaction`).
 
+## Post-hackathon progress (after the Dec 6, 2026 22:30 IST deadline)
+
+Everything in this section was built **after** the ETHGlobal deadline, on the `post-hackathon` branch. The submitted version is `main`.
+
+**Status: code is written and dry-run, but nothing below has run on a public testnet yet.** Both paths need test funds first.
+
+### Tachi Bitcoin Signet (`--network tachi`)
+- `apps/sim/tachi.mjs` follows the Tachi EVM guide: simulate with `evmCall`, cap gas at Tachi's 1,000,000 per tx, pay gas from the key's spendable VTXOs, sign with BIP-340 Schnorr, and require `receipt.status === 1`. Txs are serialised per key and `evmCall` is throttled under its rate limit.
+- Checked against live Signet with free simulations: CWBond deploys in 364,952 gas and CartelCourt in 896,297 gas, under the cap.
+- `npm run demo:tachi` deploys both contracts, runs the cartel scenario, files verdicts, and sends one real rejected tx (a 90% slash, `SlashExceedsCap`) for the allowed-vs-rejected requirement. It records `deployments/tachi-signet.json`.
+- To run it: `npm run tachi:key` prints the key's x-only pubkey. Get about 20,000 signet sats of VTXOs owned by that pubkey (a Taurus Vault deposit on signet, see docs.tachibtc.com/vtxo-quickstart, or a VTXO transfer from someone who has them), then `npm run demo:tachi`.
+
+### ENS on Sepolia ENSv2 (`--ens`)
+- `apps/sim/ens.mjs` registers `ENS_ROOT_NAME` (default `pruthvi.eth`) on the ENSv2 ETH Registrar. The 1-year fee (8 USDC) is paid in the registrar's public Sepolia test USDC, which the script mints.
+- It deploys a per-account Permissioned Resolver and a UserRegistry, then creates `atlas`, `borealis`, `cobalt` and `delta` subnames with a `cartelwatch.license` text record.
+- The watchdog key is granted **only** the `cartelwatch.license` text key (Enhanced Access Control `grantSetterRoles`). `npm run ens:prove-scope` shows that setting the license is allowed and that setting any other key reverts with `EACUnauthorizedAccountRoles`.
+- `npm run demo:ens`: buyers read each seller's license through the Universal Resolver before every trade. After each on-chain verdict the watchdog sets it to `suspended`, and when `delta` is licensed the owner sets it to `active`.
+- Dry run: the full setup, scope proof and `demo:ens` ran against a local anvil fork of Sepolia. Each step simulated fine on live Sepolia.
+- To run it: `npm run ens:key` prints the owner address. Send it about 0.02 Sepolia ETH (gas is currently well under 1 gwei), then `npm run ens:setup`, `npm run ens:prove-scope` and `npm run demo:ens`.
+
 ## The problem
 
 Research shows LLM pricing agents can reach supracompetitive (cartel-like) prices with no instruction to collude (Fish, Gonczarowski & Shorrer, arXiv:2404.00806), and that reading their chain-of-thought is not a reliable safeguard. You have to watch behaviour. Agent markets need an overseer that observes, detects and intervenes.
