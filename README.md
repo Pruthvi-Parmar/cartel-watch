@@ -4,7 +4,26 @@
 
 Built for **ETHGlobal Agentic Markets** (Dec 2026).
 
-> **Status: working local prototype.** The full loop runs end to end on a **local anvil chain**: a simulated market, the watchdog's screens and maverick probe, a policy-bounded verdict with a keccak256 evidence hash, `CartelCourt` verdicts and guardian-approved slashes on-chain, and buyers that read license status from the contract and stop trading with suspended sellers. Sellers are **scripted** (no LLM yet). **Nothing is deployed to a public testnet** (Tachi, Hedera or Sepolia), and the ENS integration is not built. See "What is mocked" below.
+> **Status: working prototype, live on Hedera testnet.** The full loop runs end to end: a simulated market, the watchdog's screens and maverick probe, a policy-bounded verdict with a keccak256 evidence hash, `CartelCourt` verdicts and guardian-approved slashes on-chain, and buyers that read license status from the contract and stop trading with suspended sellers. It runs on a local anvil chain (`npm run demo`) or on the **Hedera testnet** with every round published to an **HCS topic** (`npm run demo:hedera`, links below). Sellers are **scripted** (no LLM yet). Tachi signet and the ENS integration are not built yet. See "What is mocked" below.
+
+## Live on Hedera testnet
+
+From one run of `npm run demo:hedera` (scenario `scripted-cartel`, seed 7, recorded in [`deployments/hedera-testnet.json`](deployments/hedera-testnet.json)):
+
+| What | Link |
+|---|---|
+| HCS price tape (25 messages: 24 rounds + the verdict) | [topic `0.0.11765297`](https://hashscan.io/testnet/topic/0.0.11765297) |
+| `CartelCourt` | [`0x466893bd…99ce`](https://hashscan.io/testnet/contract/0x466893bd1d34778d56abe8034fdb40c6897a99ce) (contract `0.0.11765299`) |
+| `CWBond` | [`0x6e7b02f8…e48d`](https://hashscan.io/testnet/contract/0x6e7b02f8699d848f1220eb925da964967c59e48d) |
+| `registerMarket` | [`0x7e376ee6…`](https://hashscan.io/testnet/transaction/0x7e376ee6706865aa9f53263b744cce91c3b8735ae6f6cb04d8f7b40232462de7) |
+| `issueLicense` atlas / borealis / cobalt | [`0x7746f0fd…`](https://hashscan.io/testnet/transaction/0x7746f0fd0655923367ca2d06edb32fac2d33942fc482d7260a00f903d4682ec6) / [`0x64218ea1…`](https://hashscan.io/testnet/transaction/0x64218ea1042f0d21b86f9e1cde4bf28aaae57c9b820808fb37a9bb3d9fc0d275) / [`0x71db81f7…`](https://hashscan.io/testnet/transaction/0x71db81f7af5699629184d5084a067de5915c67c6f21968278a0d8e27f8120eb2) |
+| `fileVerdict` atlas / borealis / cobalt (suspend, 25% slash, pending) | [`0x344b160d…`](https://hashscan.io/testnet/transaction/0x344b160d2993db9c3c3664c8d848cd386471f4e1c7a974507ab917cb8f4cd42a) / [`0x822a60d1…`](https://hashscan.io/testnet/transaction/0x822a60d13324cb1550e162ccd8fde29d67300173cbbced127732de415261a119) / [`0x1980a5f2…`](https://hashscan.io/testnet/transaction/0x1980a5f243e43605efcee8e9b9bb040a2f521e634dca979852389242f7765965) |
+| guardian `approveCase` ×3 (250 CWB slashed each) | [`0x1c1fb275…`](https://hashscan.io/testnet/transaction/0x1c1fb27527ddeb070df3d687422270e749aafba87d7c38b111690548e586c911) / [`0x0e7a22ec…`](https://hashscan.io/testnet/transaction/0x0e7a22ec2d1c0f83ed16154f001725d4aee5c9f35bc1f2c7c1ea7a31906991b7) / [`0x277ca2cf…`](https://hashscan.io/testnet/transaction/0x277ca2cfb435edc6ade959cb0e13c69cfe134b6883cddd51da6658d44e68f481) |
+| `issueLicense` delta (replacement seller) | [`0x2ff7f3cc…`](https://hashscan.io/testnet/transaction/0x2ff7f3cc09cb8947d1000b6373552232f1ddb10a2e1d25ac2de58f1b2cc90fc2) |
+
+End state read from the contract: atlas, borealis, cobalt `Suspended`; delta `Active`. The four guardrail calls (90% slash, seller filing a verdict, zero evidence hash, non-guardian approving a slash) were simulated against the deployed contract and reverted with `SlashExceedsCap`, `NotWatchdog`, `NoEvidence` and `NotGuardian`.
+
+On testnet one funded operator account (`0.0.11764797`) acts as deployer, guardian and watchdog; the seller and pool addresses are placeholders that never sign. Contracts go through the Hashio JSON-RPC relay (chain 296); the tape uses `@hashgraph/sdk` (`TopicCreateTransaction`, `TopicMessageSubmitTransaction`).
 
 ## The problem
 
@@ -32,16 +51,19 @@ Research shows LLM pricing agents can reach supracompetitive (cartel-like) price
 | `apps/sim/watchdog.mjs` | Watchdog: rolling screens, probe trigger, probe analysis (punished / reverted), policy-bounded verdict, evidence bundle | Built. Uses the deterministic fallback, no LLM yet |
 | `apps/sim/market.mjs` | Market engine: scripted-cartel and competitive sellers, buyers that only trade with licensed sellers, public tape | Built, tests for cartel and control runs |
 | `apps/sim/chain.mjs` | viem adapter: starts anvil, deploys and drives `CartelCourt` | Built |
+| `apps/sim/hedera.mjs` | Hedera testnet adapter (Hashio relay) and the HCS price tape (`@hashgraph/sdk`) | Built, run on testnet |
 | `apps/sim/demo.mjs` | One-command end-to-end demo with tx hashes | Built |
 | `web/index.html` | Demo page: interactive suspicion screen using the shared metrics | Static |
 | `web/replay.html` | Replay of a recorded run: price chart, suspicion, probe, verdict, on-chain cases, rejected calls, tx list, and a Verify button that recomputes the evidence hash in the browser | Built. Reads `deployments/local-run.json` |
 | `deployments/local-run.json` | Recorded scripted-cartel run (local anvil, chain 31337) | Data |
+| `deployments/hedera-testnet.json` | Hedera testnet run: contract addresses, topic id, every tx hash with HashScan links | Data |
 | `docs/SPEC.md` | Full build specification | Design doc |
 | `.github/workflows/test.yml` | CI: all JS tests and Foundry tests on every push | Built |
 | `SECURITY.md`, `.env.example` | Trust model and config shape | Docs |
 
 ### Not built yet (planned, see SPEC)
-- Public testnet deployments: `CartelCourt` on Tachi signet, the HCS tape and HTS trades on Hedera testnet
+- `CartelCourt` on Tachi signet (the contract already fits Tachi's Cancun EVM and 1M gas cap; the Tachi SDK adapter is not written)
+- HTS token trades on Hedera (trades are simulated and published to the HCS tape; they are not token transfers)
 - ENSv2 names, `cartelwatch.license` records and EAC-scoped role delegation on Sepolia
 - LLM seller agents and the LLM roles of the watchdog (probe decision, judge). The policy layer and deterministic fallback are in place
 - Live dashboard and in-browser Verify page
@@ -55,6 +77,7 @@ npm install
 npm test                 # all JS tests + Foundry tests
 npm run demo             # scripted cartel, 24 rounds, local anvil, plus rejected-call guardrails
 npm run demo:control     # competitive control run: no probe, no verdict
+npm run demo:hedera      # same run on Hedera testnet + HCS tape (needs HEDERA_OPERATOR_ID / HEDERA_OPERATOR_KEY in .env)
 npm run web              # then open http://localhost:8000/web/ and /web/replay.html
 node apps/sim/demo.mjs --rejected --out deployments/local-run.json   # re-record the replay
 ```
@@ -80,16 +103,18 @@ The competitive control run stays at suspicion ≤ 0.02, launches no probe and f
 
 ## What is mocked / off-chain
 
-- **Chain:** contracts run on a local anvil node started by the demo, using anvil's public dev accounts. No public testnet deployments exist yet.
+- **Chain:** `npm run demo` uses a local anvil node with anvil's public dev accounts. `npm run demo:hedera` uses the real Hedera testnet with one operator key in three roles (deployer, guardian, watchdog). Nothing is on Tachi or Sepolia yet.
 - **Sellers:** scripted strategies (SPEC §7.4 `scripted-cartel` and a best-response `competitive` control), not LLM agents. The watchdog is blind to the scenario: it sees only public quotes, sales and on-chain license status.
-- **Trades and tape:** simulated in memory. The planned Hedera HCS tape and HTS trades are not built.
+- **Trades and tape:** trades are simulated in memory. On Hedera, each round's quotes, fills and license status (and the verdict) are published to the HCS topic; they are not HTS token transfers. The watchdog still reads the in-process tape, not the mirror node.
 - **Watchdog decisions:** the deterministic policy fallback (`llmFallback: true`). The LLM roles are not wired in.
 - **ENS:** not built. Licenses live in `CartelCourt` only.
 - **Demo page:** slider inputs into the shared metrics, not chain data. The replay page shows a recorded local anvil run; its Verify button loads viem from esm.sh.
 
 ## Sponsor tracks (targeted)
 
-Hedera (Smartest DeFi Agent), ENS (Best Integration of AI Agents with ENSv2), Tachi (Best Agentic App on Bitcoin). The integrations for these are in the plan but not built, so this submission does not claim to meet their requirements.
+- **Hedera (Smartest DeFi Agent):** `CartelCourt` and `CWBond` are deployed on Hedera testnet and the market tape runs on HCS (links above).
+- **Tachi (Best Agentic App on Bitcoin):** the contract targets Tachi's Cancun EVM and fits its 1M gas cap, but it is not deployed on Tachi yet.
+- **ENS (Best Integration of AI Agents with ENSv2):** designed (license records, EAC role delegation) but not built.
 
 ## License
 
