@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Metrics unit tests
+        run: node --test packages/shared/metrics.test.mjs
+
+      - uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Contract tests
+        working-directory: contracts
+        run: forge test -vv

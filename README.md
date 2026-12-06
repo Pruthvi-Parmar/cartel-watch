@@ -29,6 +29,7 @@ Research shows LLM pricing agents can reach supracompetitive (cartel-like) price
 | `packages/shared/metrics.mjs` | Deterministic collusion screens (cv, rigidity, pairwise corr, supra, suspicion) | Built, 8 unit tests passing |
 | `web/index.html` | Demo page: interactive suspicion screen using the shared metrics | Built, static only |
 | `docs/SPEC.md` | Full build specification | Design doc |
+| `.github/workflows/test.yml` | CI: runs both test suites on every push | Built |
 
 ### Not built yet (planned, see SPEC)
 - Hedera market simulator, HCS tape and trades (`@hashgraph/sdk`)
