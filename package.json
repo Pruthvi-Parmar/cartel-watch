@@ -9,5 +9,10 @@
     "test": "node --test packages/shared/metrics.test.mjs && cd contracts && forge test",
     "web": "python3 -m http.server 8000"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "^2.58.10"
+  }
 }
