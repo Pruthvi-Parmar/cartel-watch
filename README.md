@@ -34,6 +34,8 @@ Research shows LLM pricing agents can reach supracompetitive (cartel-like) price
 | `apps/sim/chain.mjs` | viem adapter: starts anvil, deploys and drives `CartelCourt` | Built |
 | `apps/sim/demo.mjs` | One-command end-to-end demo with tx hashes | Built |
 | `web/index.html` | Demo page: interactive suspicion screen using the shared metrics | Static |
+| `web/replay.html` | Replay of a recorded run: price chart, suspicion, probe, verdict, on-chain cases, rejected calls, tx list, and a Verify button that recomputes the evidence hash in the browser | Built. Reads `deployments/local-run.json` |
+| `deployments/local-run.json` | Recorded scripted-cartel run (local anvil, chain 31337) | Data |
 | `docs/SPEC.md` | Full build specification | Design doc |
 | `.github/workflows/test.yml` | CI: all JS tests and Foundry tests on every push | Built |
 | `SECURITY.md`, `.env.example` | Trust model and config shape | Docs |
@@ -53,7 +55,8 @@ npm install
 npm test                 # all JS tests + Foundry tests
 npm run demo             # scripted cartel, 24 rounds, local anvil, plus rejected-call guardrails
 npm run demo:control     # competitive control run: no probe, no verdict
-npm run web              # then open http://localhost:8000/web/
+npm run web              # then open http://localhost:8000/web/ and /web/replay.html
+node apps/sim/demo.mjs --rejected --out deployments/local-run.json   # re-record the replay
 ```
 
 ### What the demo shows (scenario `scripted-cartel`, seed 7)
@@ -82,7 +85,7 @@ The competitive control run stays at suspicion ≤ 0.02, launches no probe and f
 - **Trades and tape:** simulated in memory. The planned Hedera HCS tape and HTS trades are not built.
 - **Watchdog decisions:** the deterministic policy fallback (`llmFallback: true`). The LLM roles are not wired in.
 - **ENS:** not built. Licenses live in `CartelCourt` only.
-- **Demo page:** slider inputs into the shared metrics, not chain data.
+- **Demo page:** slider inputs into the shared metrics, not chain data. The replay page shows a recorded local anvil run; its Verify button loads viem from esm.sh.
 
 ## Sponsor tracks (targeted)
 
