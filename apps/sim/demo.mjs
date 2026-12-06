@@ -6,6 +6,8 @@
 //
 // Usage: node apps/sim/demo.mjs [--scenario scripted-cartel|competitive] [--rounds 24] [--seed 7] [--rejected]
 import { formatEther } from "viem";
+import { writeFileSync, mkdirSync } from "node:fs";
+import path from "node:path";
 import { runMarket, INCUMBENTS, ROOT } from "./market.mjs";
 import { AnvilChain, startAnvil } from "./chain.mjs";
 
@@ -17,11 +19,14 @@ const scenario = arg("scenario", "scripted-cartel");
 const rounds = Number(arg("rounds", 24));
 const seed = Number(arg("seed", 7));
 const showRejected = process.argv.includes("--rejected");
+const outFile = arg("out", null);
+const events = [];
 
 const short = (h) => (h ? `${h.slice(0, 10)}…${h.slice(-6)}` : "");
 const pad = (s, n) => String(s).padEnd(n);
 
 function printer(e) {
+  events.push(e);
   switch (e.type) {
     case "tx":
       console.log(`  tx ${short(e.hash)}  ${e.what}${e.gas ? `  (gas ${e.gas})` : ""}`);
@@ -79,6 +84,18 @@ try {
   }
   if (!res.watchdog.verdict) console.log(`\nNo verdict filed (max suspicion ${Math.max(...res.watchdog.screens.map((s) => s.suspicion)).toFixed(2)}, probe launched: ${!!res.watchdog.probe}).`);
 
+  const finalState = [];
+  for (const l of [...INCUMBENTS, "delta"]) {
+    const st = await chain.statusOf(l);
+    finalState.push({ label: l, status: st, bond: st === "None" ? "0" : formatEther(await chain.bondOf(l)) });
+  }
+  const cases = [];
+  for (const e of events.filter((x) => x.type === "filed")) {
+    const c = await chain.getCase(e.caseId);
+    cases.push({ label: e.label, caseId: e.caseId, tx: e.tx, onChainEvidenceHash: c.evidenceHash, slashBps: c.slashBps, pending: c.pending, executed: c.executed });
+  }
+  const rejected = [];
+
   if (showRejected) {
     console.log("\nGuardrails (calls the contract must reject):");
     const ev = res.watchdog.verdict?.evidenceHash ?? `0x${"11".repeat(32)}`;
@@ -90,6 +107,32 @@ try {
     console.log(`  verdict with no evidence hash → reverted: ${c.error}`);
     const d = await chain.expectRevert("watchdog", "approveCase", [`0x${"22".repeat(32)}`]);
     console.log(`  watchdog approves its own slash → reverted: ${d.error}`);
+    rejected.push(
+      { call: "watchdog files a 90% slash", error: a.error, args: a.args?.map(String) },
+      { call: "a seller files a verdict", error: b.error },
+      { call: "verdict with zero evidence hash", error: c.error },
+      { call: "watchdog approves its own slash", error: d.error },
+    );
+  }
+  if (outFile) {
+    const v = res.watchdog.verdict;
+    const run = {
+      note: "Recorded from a LOCAL anvil chain (chain id 31337). Not a public testnet. Sellers are scripted.",
+      scenario, rounds, seed, recordedAt: new Date().toISOString(),
+      contracts: { CWBond: chain.bond.address, CartelCourt: chain.court.address },
+      rounds_: events.filter((e) => e.type === "round").map((e) => ({
+        r: e.r,
+        quotes: e.quotes.map((q) => ({ label: q.probe ? "sheriff" : q.label, p: q.p, probe: q.probe })),
+        status: e.status, fills: e.fills.map((f) => ({ seller: f.seller.split(".")[0], q: f.q })),
+        screen: e.screen ?? null,
+      })),
+      probe: res.watchdog.probe, probeStats: res.watchdog.probeStats,
+      verdict: v ? { decision: v.decision, evidenceHash: v.evidenceHash, summary: v.summary, llmFallback: v.llmFallback, bundle: v.bundle } : null,
+      cases, finalState, rejected, txs: chain.txs.map((t) => ({ what: t.what, hash: t.hash, gas: String(t.gas) })),
+    };
+    mkdirSync(path.dirname(outFile), { recursive: true });
+    writeFileSync(outFile, JSON.stringify(run, null, 2));
+    console.log(`\nRun recorded to ${outFile}`);
   }
   console.log(`\n${chain.txs.length} transactions sent. Anvil stopped.`);
 } finally {

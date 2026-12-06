@@ -112,6 +112,10 @@ export class AnvilChain {
     return { tx: hash, caseId: ev.args.caseId, pending: ev.args.pending, gas: receipt.gasUsed };
   }
 
+  async getCase(caseId) {
+    return this.pub.readContract({ address: this.court.address, abi: this.court.abi, functionName: "getCase", args: [caseId] });
+  }
+
   async approveCase(caseId) {
     const { hash, receipt } = await this.send("guardian", this.court.address, this.court.abi, "approveCase", [caseId], "approveCase");
     const ev = parseEventLogs({ abi: this.court.abi, logs: receipt.logs, eventName: "Slashed" })[0];
