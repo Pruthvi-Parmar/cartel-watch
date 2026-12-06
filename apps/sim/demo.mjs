@@ -4,7 +4,10 @@
 //   -> watchdog screens, probes, files verdicts on-chain -> guardian approves slashes
 //   -> buyers read license status from the chain and stop trading with suspended sellers.
 //
-// Usage: node apps/sim/demo.mjs [--scenario scripted-cartel|competitive] [--rounds 24] [--seed 7] [--rejected]
+// With --network hedera it runs on the Hedera TESTNET instead: contracts via the Hashio JSON-RPC
+// relay (chain 296) and every round published to an HCS topic (the public price tape).
+//
+// Usage: node apps/sim/demo.mjs [--scenario scripted-cartel|competitive] [--rounds 24] [--seed 7] [--rejected] [--network anvil|hedera]
 import { formatEther } from "viem";
 import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -20,7 +23,10 @@ const rounds = Number(arg("rounds", 24));
 const seed = Number(arg("seed", 7));
 const showRejected = process.argv.includes("--rejected");
 const outFile = arg("out", null);
+const network = arg("network", "anvil");
 const events = [];
+let tape = null; // HCS tape (hedera only)
+let links = null; // hashscan link helpers (hedera only)
 
 const short = (h) => (h ? `${h.slice(0, 10)}…${h.slice(-6)}` : "");
 const pad = (s, n) => String(s).padEnd(n);
@@ -29,9 +35,15 @@ function printer(e) {
   events.push(e);
   switch (e.type) {
     case "tx":
-      console.log(`  tx ${short(e.hash)}  ${e.what}${e.gas ? `  (gas ${e.gas})` : ""}`);
+      console.log(`  tx ${short(e.hash)}  ${e.what}${e.gas ? `  (gas ${e.gas})` : ""}${links ? `\n     ${links.tx(e.hash)}` : ""}`);
       break;
     case "round": {
+      if (tape) tape.publish({
+        v: 1, type: "round", market: ROOT, r: e.r,
+        quotes: e.quotes.map((q) => ({ s: q.probe ? "sheriff" : q.label, p: Number(q.p.toFixed(4)) })),
+        fills: e.fills.map((f) => ({ s: f.seller.split(".")[0], q: f.q })),
+        status: e.status,
+      });
       const px = e.quotes.map((q) => `${q.probe ? "SHERIFF" : q.label}=${q.p.toFixed(3)}${!q.probe && e.status[q.label] !== "Active" ? "✖" : ""}`).join(" ");
       const sold = e.fills.map((f) => `${f.seller.split(".")[0]}:${f.q}`).join(" ");
       let s = e.screen
@@ -46,15 +58,19 @@ function printer(e) {
       break;
     }
     case "verdict":
+      if (tape) tape.publish({
+        v: 1, type: "verdict", market: ROOT, verdict: e.verdict.decision.verdict, agents: e.verdict.decision.agents,
+        slashBps: e.verdict.decision.slashBps, evidenceHash: e.verdict.evidenceHash,
+      });
       console.log(`     ▶ VERDICT ${e.verdict.decision.verdict} ${e.verdict.decision.agents.join(", ")} slash ${e.verdict.decision.slashBps} bps`);
       console.log(`       evidenceHash ${e.verdict.evidenceHash}`);
       console.log(`       ${e.verdict.summary}`);
       break;
     case "filed":
-      console.log(`  tx ${short(e.tx)}  fileVerdict ${e.label} → caseId ${short(e.caseId)} pending=${e.pending} (gas ${e.gas})`);
+      console.log(`  tx ${short(e.tx)}  fileVerdict ${e.label} → caseId ${short(e.caseId)} pending=${e.pending} (gas ${e.gas})${links ? `\n     ${links.tx(e.tx)}` : ""}`);
       break;
     case "approved":
-      console.log(`  tx ${short(e.tx)}  guardian approveCase ${e.label} → slashed ${formatEther(e.slashed)} CWB to compensation pool`);
+      console.log(`  tx ${short(e.tx)}  guardian approveCase ${e.label} → slashed ${formatEther(e.slashed)} CWB to compensation pool${links ? `\n     ${links.tx(e.tx)}` : ""}`);
       break;
     case "regrow":
       console.log(`  ▶ prune and regrow: spare seller ${e.label}.${ROOT} licensed`);
@@ -62,15 +78,34 @@ function printer(e) {
   }
 }
 
-const { proc, url } = await startAnvil();
-const stop = () => { try { proc.kill(); } catch {} };
-process.on("exit", stop);
-process.on("SIGINT", () => { stop(); process.exit(130); });
-
-try {
+let chain, stop = () => {};
+if (network === "hedera") {
+  const H = await import("./hedera.mjs");
+  const env = { ...H.loadEnv(), ...process.env };
+  if (!env.HEDERA_OPERATOR_ID || !env.HEDERA_OPERATOR_KEY) {
+    console.error("Set HEDERA_OPERATOR_ID and HEDERA_OPERATOR_KEY (ECDSA) in .env — see .env.example");
+    process.exit(1);
+  }
+  const keyHex = H.rawEcdsaHex(env.HEDERA_OPERATOR_KEY);
+  links = H.hashscan;
+  chain = new H.HederaChain(keyHex, ROOT, printer);
+  console.log(`Cartel Watch demo — scenario=${scenario} rounds=${rounds} seed=${seed}`);
+  console.log(`Hedera TESTNET: contracts via ${H.HASHIO_TESTNET} (chain 296), price tape on HCS.`);
+  console.log(`Operator ${env.HEDERA_OPERATOR_ID} (EVM ${chain.operator.address}) is deployer, guardian and watchdog. Sellers are scripted; trades are simulated off-chain and published to the tape.\n`);
+  tape = await H.createTape({ operatorId: env.HEDERA_OPERATOR_ID, operatorKeyHex: keyHex, memo: `Cartel Watch TAPE ${ROOT} ${scenario}` });
+  console.log(`HCS TAPE topic ${tape.topicId}\n     ${links.topic(tape.topicId)}\n`);
+  stop = () => { try { tape.close(); } catch {} };
+} else {
+  const { proc, url } = await startAnvil();
+  stop = () => { try { proc.kill(); } catch {} };
+  process.on("exit", stop);
+  process.on("SIGINT", () => { stop(); process.exit(130); });
   console.log(`Cartel Watch demo — scenario=${scenario} rounds=${rounds} seed=${seed}`);
   console.log(`Local anvil chain at ${url} (chain 31337). Sellers are scripted; trades are simulated off-chain; licenses, verdicts and slashes are on-chain.\n`);
-  const chain = new AnvilChain(url, ROOT, printer);
+  chain = new AnvilChain(url, ROOT, printer);
+}
+
+try {
   console.log("Setup:");
   await chain.setup(INCUMBENTS);
   console.log("\nRounds:");
@@ -105,13 +140,15 @@ try {
     console.log(`  a seller files a verdict      → reverted: ${b.error}`);
     const c = await chain.expectRevert("watchdog", "fileVerdict", [chain.marketId, chain.addr("delta"), 3, 500, `0x${"00".repeat(32)}`, 1n, 2n]);
     console.log(`  verdict with no evidence hash → reverted: ${c.error}`);
-    const d = await chain.expectRevert("watchdog", "approveCase", [`0x${"22".repeat(32)}`]);
-    console.log(`  watchdog approves its own slash → reverted: ${d.error}`);
+    // On Hedera one operator key is both guardian and watchdog, so use a seller address as the non-guardian.
+    const nonGuardian = chain.kind === "hedera" ? "atlas" : "watchdog";
+    const d = await chain.expectRevert(nonGuardian, "approveCase", [`0x${"22".repeat(32)}`]);
+    console.log(`  ${nonGuardian === "atlas" ? "a seller approves a slash" : "watchdog approves its own slash"} → reverted: ${d.error}`);
     rejected.push(
       { call: "watchdog files a 90% slash", error: a.error, args: a.args?.map(String) },
       { call: "a seller files a verdict", error: b.error },
       { call: "verdict with zero evidence hash", error: c.error },
-      { call: "watchdog approves its own slash", error: d.error },
+      { call: nonGuardian === "atlas" ? "a seller approves a slash" : "watchdog approves its own slash", error: d.error },
     );
   }
   if (outFile) {
@@ -134,7 +171,33 @@ try {
     writeFileSync(outFile, JSON.stringify(run, null, 2));
     console.log(`\nRun recorded to ${outFile}`);
   }
-  console.log(`\n${chain.txs.length} transactions sent. Anvil stopped.`);
+  if (chain.kind === "hedera") {
+    const msgs = await tape.drain();
+    const ok = msgs.filter((m) => !m.error);
+    console.log(`\nHCS tape: ${ok.length}/${msgs.length} messages published to ${tape.topicId}${msgs.length > ok.length ? ` (${msgs.length - ok.length} failed)` : ""}`);
+    const dep = {
+      network: "hedera-testnet", chainId: 296, rpc: "https://testnet.hashio.io/api", recordedAt: new Date().toISOString(),
+      scenario, rounds, seed,
+      note: "One operator key is deployer, guardian and watchdog. Seller addresses are placeholders; sellers are scripted and trades are simulated, then published to the HCS tape.",
+      operator: { evm: chain.operator.address },
+      contracts: {
+        CWBond: { address: chain.bond.address, hashscan: links.contract(chain.bond.address) },
+        CartelCourt: { address: chain.court.address, hashscan: links.contract(chain.court.address) },
+      },
+      tape: { topicId: tape.topicId, hashscan: links.topic(tape.topicId), messages: msgs },
+      cases, finalState, rejected,
+      txs: chain.txs.map((t) => ({ what: t.what, hash: t.hash, gas: String(t.gas), hashscan: links.tx(t.hash) })),
+    };
+    mkdirSync("deployments", { recursive: true });
+    const f = `deployments/hedera-testnet${scenario === "scripted-cartel" ? "" : `-${scenario}`}.json`;
+    writeFileSync(f, JSON.stringify(dep, null, 2));
+    console.log(`CartelCourt  ${links.contract(chain.court.address)}`);
+    console.log(`HCS tape     ${links.topic(tape.topicId)}`);
+    console.log(`Written to ${f}`);
+    console.log(`\n${chain.txs.length} transactions sent on Hedera testnet.`);
+  } else {
+    console.log(`\n${chain.txs.length} transactions sent. Anvil stopped.`);
+  }
 } finally {
   stop();
 }
