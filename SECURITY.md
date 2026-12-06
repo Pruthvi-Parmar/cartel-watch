@@ -3,7 +3,7 @@
 Cartel Watch is a hackathon prototype. **Testnets only. Do not use with real funds.**
 
 ## Current state
-- Contracts (`CartelCourt`, `CWBond`) are unaudited and not deployed.
+- Contracts (`CartelCourt`, `CWBond`) are unaudited and not deployed to any public network. The demo deploys them to a throwaway local anvil chain using anvil's public dev accounts.
 - No private keys, API keys or `.env` files are committed. `.env` and `.keys/` are gitignored; see `.env.example` for the shape.
 
 ## Trust model (as designed)
