@@ -142,6 +142,7 @@
     const all = run.cases.every((c) => c.onChainEvidenceHash.toLowerCase() === h.toLowerCase());
     $("verifyOut").innerHTML = `recomputed <code>${h}</code><br>${run.cases.map((c) => `${c.label}: on-chain <code>${short(c.onChainEvidenceHash)}</code> ${c.onChainEvidenceHash.toLowerCase() === h.toLowerCase() ? '<span class="ok">✓ match</span>' : '<span class="bad">✗ mismatch</span>'}`).join("<br>")}<br><br>${all ? '<span class="ok">✅ Evidence verified: the bundle matches what the watchdog filed on-chain.</span>' : '<span class="bad">Mismatch</span>'}`;
   };
+  if (location.hash === "#verify") $("verify").click();
 </script>
 </body>
 </html>
