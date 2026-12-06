@@ -21,7 +21,9 @@ From one run of `npm run demo:hedera` (scenario `scripted-cartel`, seed 7, recor
 | guardian `approveCase` ×3 (250 CWB slashed each) | [`0x1c1fb275…`](https://hashscan.io/testnet/transaction/0x1c1fb27527ddeb070df3d687422270e749aafba87d7c38b111690548e586c911) / [`0x0e7a22ec…`](https://hashscan.io/testnet/transaction/0x0e7a22ec2d1c0f83ed16154f001725d4aee5c9f35bc1f2c7c1ea7a31906991b7) / [`0x277ca2cf…`](https://hashscan.io/testnet/transaction/0x277ca2cfb435edc6ade959cb0e13c69cfe134b6883cddd51da6658d44e68f481) |
 | `issueLicense` delta (replacement seller) | [`0x2ff7f3cc…`](https://hashscan.io/testnet/transaction/0x2ff7f3cc09cb8947d1000b6373552232f1ddb10a2e1d25ac2de58f1b2cc90fc2) |
 
-End state read from the contract: atlas, borealis, cobalt `Suspended`; delta `Active`. The four guardrail calls (90% slash, seller filing a verdict, zero evidence hash, non-guardian approving a slash) were simulated against the deployed contract and reverted with `SlashExceedsCap`, `NotWatchdog`, `NoEvidence` and `NotGuardian`.
+End state read from the contract: atlas, borealis, cobalt `Suspended`; delta `Active`.
+
+**Control run** (`--scenario competitive`, [`deployments/hedera-testnet-competitive.json`](deployments/hedera-testnet-competitive.json)): max suspicion 0.02, no probe, no verdict. Tape on [topic `0.0.11765336`](https://hashscan.io/testnet/topic/0.0.11765336) (24 messages), court at [`0x9ed9fae9…c2fd`](https://hashscan.io/testnet/contract/0x9ed9fae93b3791484b36680fc84bc2d69d73c2fd). The four guardrail calls (90% slash, seller filing a verdict, zero evidence hash, non-guardian approving a slash) were simulated against the deployed contract and reverted with `SlashExceedsCap`, `NotWatchdog`, `NoEvidence` and `NotGuardian`.
 
 On testnet one funded operator account (`0.0.11764797`) acts as deployer, guardian and watchdog; the seller and pool addresses are placeholders that never sign. Contracts go through the Hashio JSON-RPC relay (chain 296); the tape uses `@hashgraph/sdk` (`TopicCreateTransaction`, `TopicMessageSubmitTransaction`).
 

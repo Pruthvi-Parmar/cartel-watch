@@ -1,0 +1,247 @@
+{
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "rpc": "https://testnet.hashio.io/api",
+  "recordedAt": "2026-12-06T16:36:07.507Z",
+  "scenario": "competitive",
+  "rounds": 24,
+  "seed": 7,
+  "note": "One operator key is deployer, guardian and watchdog. Seller addresses are placeholders; sellers are scripted and trades are simulated, then published to the HCS tape.",
+  "operator": {
+    "evm": "0x1C480Da8Ac4F2Bffdc6eFe1218F56140De088Ce9"
+  },
+  "contracts": {
+    "CWBond": {
+      "address": "0x68e4db83a59ef61055d3538c556d8504df34a170",
+      "hashscan": "https://hashscan.io/testnet/contract/0x68e4db83a59ef61055d3538c556d8504df34a170"
+    },
+    "CartelCourt": {
+      "address": "0x9ed9fae93b3791484b36680fc84bc2d69d73c2fd",
+      "hashscan": "https://hashscan.io/testnet/contract/0x9ed9fae93b3791484b36680fc84bc2d69d73c2fd"
+    }
+  },
+  "tape": {
+    "topicId": "0.0.11765336",
+    "hashscan": "https://hashscan.io/testnet/topic/0.0.11765336",
+    "messages": [
+      {
+        "type": "round",
+        "r": 1,
+        "seq": 1,
+        "txId": "0.0.11764797@1796574927.112691000"
+      },
+      {
+        "type": "round",
+        "r": 2,
+        "seq": 2,
+        "txId": "0.0.11764797@1796574931.475005574"
+      },
+      {
+        "type": "round",
+        "r": 3,
+        "seq": 3,
+        "txId": "0.0.11764797@1796574930.843249137"
+      },
+      {
+        "type": "round",
+        "r": 4,
+        "seq": 4,
+        "txId": "0.0.11764797@1796574931.443745577"
+      },
+      {
+        "type": "round",
+        "r": 5,
+        "seq": 5,
+        "txId": "0.0.11764797@1796574935.421230503"
+      },
+      {
+        "type": "round",
+        "r": 6,
+        "seq": 6,
+        "txId": "0.0.11764797@1796574933.153637250"
+      },
+      {
+        "type": "round",
+        "r": 7,
+        "seq": 7,
+        "txId": "0.0.11764797@1796574938.672725525"
+      },
+      {
+        "type": "round",
+        "r": 8,
+        "seq": 8,
+        "txId": "0.0.11764797@1796574937.382014081"
+      },
+      {
+        "type": "round",
+        "r": 9,
+        "seq": 9,
+        "txId": "0.0.11764797@1796574936.348499737"
+      },
+      {
+        "type": "round",
+        "r": 10,
+        "seq": 10,
+        "txId": "0.0.11764797@1796574938.379817489"
+      },
+      {
+        "type": "round",
+        "r": 11,
+        "seq": 11,
+        "txId": "0.0.11764797@1796574938.971156354"
+      },
+      {
+        "type": "round",
+        "r": 12,
+        "seq": 12,
+        "txId": "0.0.11764797@1796574940.863465606"
+      },
+      {
+        "type": "round",
+        "r": 13,
+        "seq": 13,
+        "txId": "0.0.11764797@1796574942.080428879"
+      },
+      {
+        "type": "round",
+        "r": 14,
+        "seq": 14,
+        "txId": "0.0.11764797@1796574943.485664343"
+      },
+      {
+        "type": "round",
+        "r": 15,
+        "seq": 15,
+        "txId": "0.0.11764797@1796574945.429405970"
+      },
+      {
+        "type": "round",
+        "r": 16,
+        "seq": 16,
+        "txId": "0.0.11764797@1796574946.687291422"
+      },
+      {
+        "type": "round",
+        "r": 17,
+        "seq": 17,
+        "txId": "0.0.11764797@1796574950.697718840"
+      },
+      {
+        "type": "round",
+        "r": 18,
+        "seq": 18,
+        "txId": "0.0.11764797@1796574950.115166429"
+      },
+      {
+        "type": "round",
+        "r": 19,
+        "seq": 19,
+        "txId": "0.0.11764797@1796574950.034408217"
+      },
+      {
+        "type": "round",
+        "r": 20,
+        "seq": 20,
+        "txId": "0.0.11764797@1796574949.357737392"
+      },
+      {
+        "type": "round",
+        "r": 21,
+        "seq": 21,
+        "txId": "0.0.11764797@1796574954.448546650"
+      },
+      {
+        "type": "round",
+        "r": 22,
+        "seq": 22,
+        "txId": "0.0.11764797@1796574955.585995347"
+      },
+      {
+        "type": "round",
+        "r": 23,
+        "seq": 23,
+        "txId": "0.0.11764797@1796574954.498574228"
+      },
+      {
+        "type": "round",
+        "r": 24,
+        "seq": 24,
+        "txId": "0.0.11764797@1796574955.238146291"
+      }
+    ]
+  },
+  "cases": [],
+  "finalState": [
+    {
+      "label": "atlas",
+      "status": "Active",
+      "bond": "1000"
+    },
+    {
+      "label": "borealis",
+      "status": "Active",
+      "bond": "1000"
+    },
+    {
+      "label": "cobalt",
+      "status": "Active",
+      "bond": "1000"
+    },
+    {
+      "label": "delta",
+      "status": "None",
+      "bond": "0"
+    }
+  ],
+  "rejected": [],
+  "txs": [
+    {
+      "what": "deploy CWBond",
+      "hash": "0xbd8025b20f6778a4f743fe85f619e84f8057e6f85e7a1c0ea00656c6278595de",
+      "gas": "364952",
+      "hashscan": "https://hashscan.io/testnet/transaction/0xbd8025b20f6778a4f743fe85f619e84f8057e6f85e7a1c0ea00656c6278595de"
+    },
+    {
+      "what": "deploy CartelCourt",
+      "hash": "0xf65065bcad32b70bd477039333545186c70bf1adc3129c6656486c18ac057460",
+      "gas": "896513",
+      "hashscan": "https://hashscan.io/testnet/transaction/0xf65065bcad32b70bd477039333545186c70bf1adc3129c6656486c18ac057460"
+    },
+    {
+      "what": "mint bond",
+      "hash": "0x2a2549a3394a8366d90ce24413a4df3b64f387a12d15311906c2fe506bd6050c",
+      "gas": "68218",
+      "hashscan": "https://hashscan.io/testnet/transaction/0x2a2549a3394a8366d90ce24413a4df3b64f387a12d15311906c2fe506bd6050c"
+    },
+    {
+      "what": "approve court",
+      "hash": "0x853568b7d0a9a679ddf2e4e93b8250ab7469c507a6fbdcc356ba370729c4c627",
+      "gas": "46249",
+      "hashscan": "https://hashscan.io/testnet/transaction/0x853568b7d0a9a679ddf2e4e93b8250ab7469c507a6fbdcc356ba370729c4c627"
+    },
+    {
+      "what": "registerMarket",
+      "hash": "0x6f0799dd2c0f470bebcf3f54b0b671b4d75e5bb209bdea12fc11792d188b425b",
+      "gas": "72164",
+      "hashscan": "https://hashscan.io/testnet/transaction/0x6f0799dd2c0f470bebcf3f54b0b671b4d75e5bb209bdea12fc11792d188b425b"
+    },
+    {
+      "what": "issueLicense atlas",
+      "hash": "0xab004cf7eecf8dc019a889cb5c2808f25c98dcfc574617189a5ace9e1a2c26a4",
+      "gas": "131080",
+      "hashscan": "https://hashscan.io/testnet/transaction/0xab004cf7eecf8dc019a889cb5c2808f25c98dcfc574617189a5ace9e1a2c26a4"
+    },
+    {
+      "what": "issueLicense borealis",
+      "hash": "0x6c3312096000235524bbdf0840ddbf31a08f19d8cac01d3929b441b55b041b59",
+      "gas": "113980",
+      "hashscan": "https://hashscan.io/testnet/transaction/0x6c3312096000235524bbdf0840ddbf31a08f19d8cac01d3929b441b55b041b59"
+    },
+    {
+      "what": "issueLicense cobalt",
+      "hash": "0x46a1d95fe8b8d5025e4d6d8bdca8063cc4938674e2f159260343573f77c74f0b",
+      "gas": "113980",
+      "hashscan": "https://hashscan.io/testnet/transaction/0x46a1d95fe8b8d5025e4d6d8bdca8063cc4938674e2f159260343573f77c74f0b"
+    }
+  ]
+}
