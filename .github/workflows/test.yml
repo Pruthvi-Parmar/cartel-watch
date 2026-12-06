@@ -16,8 +16,10 @@ jobs:
         with:
           node-version: 20
 
-      - name: Metrics unit tests
-        run: node --test packages/shared/metrics.test.mjs
+      - run: npm ci
+
+      - name: Market, metrics and watchdog tests
+        run: npm run test:js
 
       - uses: foundry-rs/foundry-toolchain@v1
 
