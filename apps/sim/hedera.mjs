@@ -61,7 +61,7 @@ export class HederaChain extends AnvilChain {
 
   // Explicit gas limits: Hedera charges at least 80% of the limit, so keep them modest but safe.
   async send(role, address, abi, functionName, args, what) {
-    const hash = await this.wallet(role).writeContract({ address, abi, functionName, args, gas: 800_000n });
+    const hash = await this.wallet(role).writeContract({ address, abi, functionName, args, gas: 400_000n });
     const receipt = await this.pub.waitForTransactionReceipt({ hash, timeout: 120_000 });
     if (receipt.status !== "success") throw new Error(`${what} reverted (${hashscan.tx(hash)})`);
     this.txs.push({ what, hash, gas: receipt.gasUsed });
