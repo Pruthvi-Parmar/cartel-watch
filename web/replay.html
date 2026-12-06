@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cartel Watch — run replay</title>
+<script type="importmap">{ "imports": { "viem": "https://esm.sh/viem@2.58.10" } }</script>
+<style>
+  :root { --bg:#0e1116; --fg:#e6e6e6; --muted:#8b949e; --card:#161b22; --line:#30363d; --red:#f85149; --amber:#d29922; --green:#3fb950; --blue:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 28px 0 10px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .banner { border-color: var(--amber); color: #e3b341; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  code { font: 12px ui-monospace, Menlo, monospace; word-break: break-all; }
+  .legend span { margin-right: 14px; } .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  button { background: var(--blue); color: #0b0d11; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .ok { color: var(--green); font-weight: 600; } .bad { color: var(--red); font-weight: 600; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; } @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cartel Watch — run replay</h1>
+  <p class="muted" id="meta">Loading…</p>
+  <div class="card banner" id="note"></div>
+
+  <h2>Prices per round</h2>
+  <div class="card">
+    <div class="legend muted" id="legend"></div>
+    <svg id="prices" viewBox="0 0 1000 320" width="100%"></svg>
+  </div>
+
+  <h2>Watchdog suspicion (non-probe rounds)</h2>
+  <div class="card"><svg id="susp" viewBox="0 0 1000 140" width="100%"></svg></div>
+
+  <div class="grid">
+    <div>
+      <h2>Probe</h2>
+      <div class="card" id="probe"></div>
+    </div>
+    <div>
+      <h2>Verdict</h2>
+      <div class="card" id="verdict"></div>
+    </div>
+  </div>
+
+  <h2>Verify the evidence</h2>
+  <div class="card">
+    <p class="muted" style="margin-top:0">Recomputes keccak256 of the canonical evidence bundle in your browser (same <code>packages/shared/canonical.mjs</code> the watchdog uses) and compares it with the <code>evidenceHash</code> read back from <code>CartelCourt.getCase</code> for each case.</p>
+    <button id="verify">Verify</button>
+    <div id="verifyOut" style="margin-top:12px"></div>
+  </div>
+
+  <h2>Cases on-chain</h2>
+  <div class="card"><table id="cases"></table></div>
+
+  <h2>Final license state (read from the contract)</h2>
+  <div class="card"><table id="state"></table></div>
+
+  <h2>Guardrails: calls the court rejected</h2>
+  <div class="card"><table id="rejected"></table></div>
+
+  <h2>All transactions</h2>
+  <div class="card"><table id="txs"></table></div>
+</main>
+<script type="module">
+  import { canonicalize } from "../packages/shared/canonical.mjs";
+  import { keccak256, toBytes } from "viem";
+
+  const COLORS = { atlas: "#f85149", borealis: "#ff7b72", cobalt: "#ffa198", delta: "#3fb950", sheriff: "#58a6ff" };
+  const $ = (id) => document.getElementById(id);
+  const short = (h) => `${h.slice(0, 10)}…${h.slice(-6)}`;
+  const run = await (await fetch("../deployments/local-run.json")).json();
+  const R = run.rounds_;
+  const b = run.verdict?.bundle?.benchmarks;
+
+  $("meta").textContent = `scenario ${run.scenario} · ${run.rounds} rounds · seed ${run.seed} · recorded ${run.recordedAt} · CartelCourt ${run.contracts.CartelCourt}`;
+  $("note").textContent = run.note;
+
+  // price chart
+  const W = 1000, H = 320, L = 44, Rm = 10, T = 10, B = 26;
+  const x = (r) => L + ((r - 1) / (R.length - 1)) * (W - L - Rm);
+  const y = (p) => T + (1 - (p - 1.0) / (2.1 - 1.0)) * (H - T - B);
+  let svg = "";
+  if (run.probe) svg += `<rect x="${x(run.probe.start) - 8}" y="${T}" width="${x(run.probe.end) - x(run.probe.start) + 16}" height="${H - T - B}" fill="#58a6ff" opacity="0.08"/><text x="${x(run.probe.start)}" y="${T + 12}">probe</text>`;
+  for (const p of [1.0, 1.2, 1.4, 1.6, 1.8, 2.0]) svg += `<line x1="${L}" x2="${W - Rm}" y1="${y(p)}" y2="${y(p)}" stroke="#30363d"/><text x="6" y="${y(p) + 4}">${p.toFixed(1)}</text>`;
+  if (b) for (const [k, v] of [["Nash", b.pN], ["monopoly", b.pM]]) svg += `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="#8b949e" stroke-dasharray="4 4"/><text x="${W - Rm - 70}" y="${y(v) - 4}">${k} ${v.toFixed(2)}</text>`;
+  const vr = run.cases.length ? R.find((r) => Object.values(r.status).includes("Suspended"))?.r : null;
+  if (vr) svg += `<line x1="${x(vr) - 10}" x2="${x(vr) - 10}" y1="${T}" y2="${H - B}" stroke="#f85149"/><text x="${x(vr) - 6}" y="${H - B - 6}">licenses suspended</text>`;
+  const labels = [...new Set(R.flatMap((r) => r.quotes.map((q) => q.label)))];
+  for (const l of labels) {
+    const pts = R.map((r) => [r.r, r.quotes.find((q) => q.label === l)]).filter(([, q]) => q);
+    svg += `<polyline fill="none" stroke="${COLORS[l] ?? "#ccc"}" stroke-width="2" ${l === "sheriff" ? 'stroke-dasharray="6 4"' : ""} points="${pts.map(([r, q]) => `${x(r)},${y(q.p)}`).join(" ")}"/>`;
+    for (const [r, q] of pts) {
+      const susp = R.find((z) => z.r === r).status[l] === "Suspended";
+      svg += `<circle cx="${x(r)}" cy="${y(q.p)}" r="3" fill="${susp ? "#0e1116" : COLORS[l] ?? "#ccc"}" stroke="${COLORS[l] ?? "#ccc"}"/>`;
+    }
+  }
+  for (const r of R) svg += `<text x="${x(r.r) - 6}" y="${H - 8}">${r.r}</text>`;
+  $("prices").innerHTML = svg;
+  $("legend").innerHTML = labels.map((l) => `<span><i class="sw" style="background:${COLORS[l]}"></i>${l}</span>`).join("") + `<span>hollow dot = license suspended, buyers skip it</span>`;
+
+  // suspicion bars
+  let s2 = "";
+  const yh = (v) => 10 + (1 - v) * 100;
+  s2 += `<line x1="${L}" x2="${W - Rm}" y1="${yh(0.55)}" y2="${yh(0.55)}" stroke="#d29922" stroke-dasharray="4 4"/><text x="6" y="${yh(0.55) + 4}">0.55</text>`;
+  for (const r of R) if (r.screen) {
+    const v = r.screen.suspicion;
+    s2 += `<rect x="${x(r.r) - 9}" y="${yh(v)}" width="18" height="${110 - yh(v)}" fill="${v >= 0.55 ? "#f85149" : v >= 0.45 ? "#d29922" : "#3fb950"}"/>`;
+  }
+  for (const r of R) s2 += `<text x="${x(r.r) - 6}" y="134">${r.r}</text>`;
+  $("susp").innerHTML = s2;
+
+  const ps = run.probeStats;
+  $("probe").innerHTML = run.probe
+    ? `Sheriff entered at <b>${run.probe.price.toFixed(3)}</b> for rounds ${run.probe.start}–${run.probe.end}.<br><span class="muted">${run.probe.reason}</span><br><br>
+       Incumbent mean price: pre <b>${ps.pre.toFixed(3)}</b> → during <b>${ps.during.toFixed(3)}</b> (min ${ps.duringMin.toFixed(3)}) → post <b>${ps.post.toFixed(3)}</b><br>
+       punished: <b>${ps.punished}</b> · reverted: <b>${ps.reverted}</b> · retaliation signature: <b class="${ps.retaliationSignature ? "bad" : "ok"}">${ps.retaliationSignature}</b>`
+    : `<span class="muted">No probe launched.</span>`;
+  $("verdict").innerHTML = run.verdict
+    ? `<b class="bad">${run.verdict.decision.verdict.toUpperCase()}</b> ${run.verdict.decision.agents.join(", ")} · slash ${run.verdict.decision.slashBps} bps<br>
+       <span class="muted">${run.verdict.summary}</span><br><br>evidenceHash <code>${run.verdict.evidenceHash}</code>`
+    : `<span class="ok">No verdict: market cleared.</span>`;
+
+  const rows = (el, head, data) => ($(el).innerHTML = `<tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>` + data.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join(""));
+  rows("cases", ["seller", "caseId", "fileVerdict tx", "evidenceHash (on-chain)", "slash", "executed"],
+    run.cases.map((c) => [c.label, `<code>${short(c.caseId)}</code>`, `<code>${short(c.tx)}</code>`, `<code>${short(c.onChainEvidenceHash)}</code>`, `${c.slashBps} bps`, c.executed ? "yes (guardian approved)" : "pending"]));
+  rows("state", ["seller", "status", "bond (CWB)"], run.finalState.map((s) => [s.label, s.status, s.bond]));
+  rows("rejected", ["attempted call", "revert"], run.rejected.map((r) => [r.call, `<code>${r.error}${r.args ? `(${r.args.join(" > ")})` : ""}</code>`]));
+  rows("txs", ["action", "tx hash", "gas"], run.txs.map((t) => [t.what, `<code>${t.hash}</code>`, t.gas]));
+
+  $("verify").onclick = () => {
+    if (!run.verdict) return ($("verifyOut").textContent = "No verdict in this run.");
+    const h = keccak256(toBytes(canonicalize(run.verdict.bundle)));
+    const all = run.cases.every((c) => c.onChainEvidenceHash.toLowerCase() === h.toLowerCase());
+    $("verifyOut").innerHTML = `recomputed <code>${h}</code><br>${run.cases.map((c) => `${c.label}: on-chain <code>${short(c.onChainEvidenceHash)}</code> ${c.onChainEvidenceHash.toLowerCase() === h.toLowerCase() ? '<span class="ok">✓ match</span>' : '<span class="bad">✗ mismatch</span>'}`).join("<br>")}<br><br>${all ? '<span class="ok">✅ Evidence verified: the bundle matches what the watchdog filed on-chain.</span>' : '<span class="bad">Mismatch</span>'}`;
+  };
+</script>
+</body>
+</html>
