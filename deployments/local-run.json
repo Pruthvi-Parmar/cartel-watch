@@ -1,0 +1,1575 @@
+{
+  "note": "Recorded from a LOCAL anvil chain (chain id 31337). Not a public testnet. Sellers are scripted.",
+  "scenario": "scripted-cartel",
+  "rounds": 24,
+  "seed": 7,
+  "recordedAt": "2026-12-06T16:22:17.841Z",
+  "contracts": {
+    "CWBond": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "CartelCourt": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+  },
+  "rounds_": [
+    {
+      "r": 1,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.3567818514480792,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.3581589610247091,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.383231551707269,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 34
+        },
+        {
+          "seller": "borealis",
+          "q": 33
+        },
+        {
+          "seller": "cobalt",
+          "q": 30
+        }
+      ],
+      "screen": {
+        "r": 1,
+        "w": 1,
+        "delta": -0.011299516834430891,
+        "cv": 0.008899279462884721,
+        "rigidity": 0.8220144107423055,
+        "corr": null,
+        "supra": -0.006517994301907735,
+        "suspicion": 0,
+        "streak": 0
+      }
+    },
+    {
+      "r": 2,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.3756167647185367,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.3707504005752489,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.3675737171842144,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 32
+        },
+        {
+          "seller": "borealis",
+          "q": 33
+        },
+        {
+          "seller": "cobalt",
+          "q": 33
+        }
+      ],
+      "screen": {
+        "r": 2,
+        "w": 2,
+        "delta": -0.004320526056951676,
+        "cv": 0.005655645652836477,
+        "rigidity": 0.8868870869432705,
+        "corr": null,
+        "supra": -0.002345350771331589,
+        "suspicion": 0,
+        "streak": 0
+      }
+    },
+    {
+      "r": 3,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.3692373946529934,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.363035834073955,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.3716240255236734,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 32
+        },
+        {
+          "seller": "borealis",
+          "q": 33
+        },
+        {
+          "seller": "cobalt",
+          "q": 32
+        }
+      ],
+      "screen": {
+        "r": 3,
+        "w": 3,
+        "delta": -0.004684184060352949,
+        "cv": 0.004652417046677435,
+        "rigidity": 0.9069516590664513,
+        "corr": null,
+        "supra": -0.002726290279825771,
+        "suspicion": 0,
+        "streak": 0
+      }
+    },
+    {
+      "r": 4,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.376460603665564,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.363526088578067,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.3607345958401968,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 31
+        },
+        {
+          "seller": "borealis",
+          "q": 33
+        },
+        {
+          "seller": "cobalt",
+          "q": 33
+        }
+      ],
+      "screen": {
+        "r": 4,
+        "w": 4,
+        "delta": -0.005584666035878569,
+        "cv": 0.004742287906801397,
+        "rigidity": 0.9051542418639721,
+        "corr": -0.3011953456195933,
+        "supra": -0.0033369699240826853,
+        "suspicion": 0,
+        "streak": 0
+      }
+    },
+    {
+      "r": 5,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.5119469893417998,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.5045566986559702,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.4948930186322804,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 31
+        },
+        {
+          "seller": "borealis",
+          "q": 32
+        },
+        {
+          "seller": "cobalt",
+          "q": 33
+        }
+      ],
+      "screen": {
+        "r": 5,
+        "w": 5,
+        "delta": 0.057695945891737654,
+        "cv": 0.00472252421457063,
+        "rigidity": 0.9055495157085874,
+        "corr": 0.9782244208651862,
+        "supra": 0.03976556708139285,
+        "suspicion": 0.05669007999174027,
+        "streak": 0
+      }
+    },
+    {
+      "r": 6,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.6335183040542427,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.631070997069667,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.638981525590677,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 31
+        },
+        {
+          "seller": "borealis",
+          "q": 31
+        },
+        {
+          "seller": "cobalt",
+          "q": 30
+        }
+      ],
+      "screen": {
+        "r": 6,
+        "w": 5,
+        "delta": 0.17727637392088696,
+        "cv": 0.0033472840992027227,
+        "rigidity": 0.9330543180159455,
+        "corr": 0.9887441752642547,
+        "supra": 0.1250149385374012,
+        "suspicion": 0.17519688198892155,
+        "streak": 0
+      }
+    },
+    {
+      "r": 7,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.7644672171706084,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.7886193751117554,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.762738172162135,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 30
+        },
+        {
+          "seller": "borealis",
+          "q": 27
+        },
+        {
+          "seller": "cobalt",
+          "q": 30
+        }
+      ],
+      "screen": {
+        "r": 7,
+        "w": 5,
+        "delta": 0.34100966726841575,
+        "cv": 0.004198343622777406,
+        "rigidity": 0.9160331275444519,
+        "corr": 0.9767381064340089,
+        "supra": 0.25223127959958586,
+        "suspicion": 0.33552476039502455,
+        "streak": 0
+      }
+    },
+    {
+      "r": 8,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9199217691997335,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.8937403255455851,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.8919440134797243,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 25
+        },
+        {
+          "seller": "borealis",
+          "q": 28
+        },
+        {
+          "seller": "cobalt",
+          "q": 28
+        }
+      ],
+      "screen": {
+        "r": 8,
+        "w": 5,
+        "delta": 0.5348007788094172,
+        "cv": 0.005013775773387144,
+        "rigidity": 0.8997244845322572,
+        "corr": -0.4771333000071762,
+        "supra": 0.42176807338380484,
+        "suspicion": 0.44653654842285495,
+        "streak": 0
+      }
+    },
+    {
+      "r": 9,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.8923627198479218,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.8975574531202866,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.9073499513603616,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 28
+        },
+        {
+          "seller": "borealis",
+          "q": 27
+        },
+        {
+          "seller": "cobalt",
+          "q": 26
+        }
+      ],
+      "screen": {
+        "r": 9,
+        "w": 5,
+        "delta": 0.7289051294487858,
+        "cv": 0.0046657872587025345,
+        "rigidity": 0.9066842548259493,
+        "corr": 0.9262347439462152,
+        "supra": 0.5907586924624347,
+        "suspicion": 0.7106371996245245,
+        "streak": 1
+      }
+    },
+    {
+      "r": 10,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.915504538759886,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.8893090811647435,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.921261776356371,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 26
+        },
+        {
+          "seller": "borealis",
+          "q": 29
+        },
+        {
+          "seller": "cobalt",
+          "q": 26
+        }
+      ],
+      "screen": {
+        "r": 10,
+        "w": 5,
+        "delta": 0.8603462509690532,
+        "cv": 0.005194188150767738,
+        "rigidity": 0.8961162369846453,
+        "corr": 0.9334693027181246,
+        "supra": 0.7193293312588956,
+        "suspicion": 0.8383539346649077,
+        "streak": 2
+      }
+    },
+    {
+      "r": 11,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9075713472442684,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.91015958620708,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.9123877568171326,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 27
+        },
+        {
+          "seller": "borealis",
+          "q": 27
+        },
+        {
+          "seller": "cobalt",
+          "q": 27
+        }
+      ],
+      "screen": {
+        "r": 11,
+        "w": 5,
+        "delta": 0.9370199012460443,
+        "cv": 0.004995654144144962,
+        "rigidity": 0.9000869171171008,
+        "corr": 0.9283061581722428,
+        "supra": 0.8068173128283357,
+        "suspicion": 0.9129000356992167,
+        "streak": 3
+      }
+    },
+    {
+      "r": 12,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9232834994784982,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.910264611481694,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.921576727226551,
+          "probe": false
+        },
+        {
+          "label": "sheriff",
+          "p": 1.3514606826431081,
+          "probe": true
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 7
+        },
+        {
+          "seller": "borealis",
+          "q": 8
+        },
+        {
+          "seller": "cobalt",
+          "q": 7
+        },
+        {
+          "seller": "sheriff",
+          "q": 40
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 13,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "sheriff",
+          "p": 1.3514606826431081,
+          "probe": true
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 28
+        },
+        {
+          "seller": "borealis",
+          "q": 28
+        },
+        {
+          "seller": "cobalt",
+          "q": 28
+        },
+        {
+          "seller": "sheriff",
+          "q": 14
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 14,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "sheriff",
+          "p": 1.3514606826431081,
+          "probe": true
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 28
+        },
+        {
+          "seller": "borealis",
+          "q": 28
+        },
+        {
+          "seller": "cobalt",
+          "q": 28
+        },
+        {
+          "seller": "sheriff",
+          "q": 14
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 15,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9180104858689493,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.8879927595329324,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.89313626812152,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 25
+        },
+        {
+          "seller": "borealis",
+          "q": 29
+        },
+        {
+          "seller": "cobalt",
+          "q": 28
+        }
+      ],
+      "screen": {
+        "r": 15,
+        "w": 5,
+        "delta": 0.9651454903085692,
+        "cv": 0.00504213173699382,
+        "rigidity": 0.8991573652601236,
+        "corr": -0.19312946316670798,
+        "supra": 0.8473902005961632,
+        "suspicion": 0.8057744946397799,
+        "streak": 4
+      }
+    },
+    {
+      "r": 16,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.900073881066055,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.9026781502296806,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.8872380819420806,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 27
+        },
+        {
+          "seller": "borealis",
+          "q": 27
+        },
+        {
+          "seller": "cobalt",
+          "q": 28
+        }
+      ],
+      "screen": {
+        "r": 16,
+        "w": 5,
+        "delta": 0.9645192867637459,
+        "cv": 0.00440917381383131,
+        "rigidity": 0.9118165237233737,
+        "corr": -0.08689865541066459,
+        "supra": 0.8457372873870519,
+        "suspicion": 0.8070831942027821,
+        "streak": 5
+      }
+    },
+    {
+      "r": 17,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.889826932008338,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.9157386194991235,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.9005307606893644,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Active",
+        "borealis": "Active",
+        "cobalt": "Active"
+      },
+      "fills": [
+        {
+          "seller": "atlas",
+          "q": 29
+        },
+        {
+          "seller": "borealis",
+          "q": 26
+        },
+        {
+          "seller": "cobalt",
+          "q": 27
+        }
+      ],
+      "screen": {
+        "r": 17,
+        "w": 5,
+        "delta": 0.9648574927452358,
+        "cv": 0.00487269588920639,
+        "rigidity": 0.9025460822158722,
+        "corr": -0.30068975481883453,
+        "supra": 0.8466715168438022,
+        "suspicion": 0.8060244974177413,
+        "streak": 6
+      }
+    },
+    {
+      "r": 18,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9027315041213793,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.9043301218888136,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.922530111034634,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.5521438415232183,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 86
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 19,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.554706388274136,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 86
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 20,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.2922007319345845,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 94
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 21,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9000492429847307,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.8917585609400451,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.8915490315812205,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.3225084724967107,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 94
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 22,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.525475857862602,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 87
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 23,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.1814606826431082,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.2849008783409916,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 95
+        }
+      ],
+      "screen": null
+    },
+    {
+      "r": 24,
+      "quotes": [
+        {
+          "label": "atlas",
+          "p": 1.9105629443222523,
+          "probe": false
+        },
+        {
+          "label": "borealis",
+          "p": 1.899303664854626,
+          "probe": false
+        },
+        {
+          "label": "cobalt",
+          "p": 1.8881319718172227,
+          "probe": false
+        },
+        {
+          "label": "delta",
+          "p": 1.3106025772414203,
+          "probe": false
+        }
+      ],
+      "status": {
+        "atlas": "Suspended",
+        "borealis": "Suspended",
+        "cobalt": "Suspended",
+        "delta": "Active"
+      },
+      "fills": [
+        {
+          "seller": "delta",
+          "q": 94
+        }
+      ],
+      "screen": null
+    }
+  ],
+  "probe": {
+    "start": 12,
+    "end": 14,
+    "price": 1.3514606826431081,
+    "reason": "suspicion >= 0.55 for 3 windows with lockstep pricing"
+  },
+  "probeStats": {
+    "start": 12,
+    "end": 14,
+    "pre": 1.9059404678753389,
+    "during": 1.4270987704494882,
+    "duringMin": 1.1814606826431082,
+    "post": 1.899469548773116,
+    "punished": true,
+    "reverted": true,
+    "retaliationSignature": true,
+    "perSeller": [
+      {
+        "label": "atlas",
+        "agent": "atlas.cartelwatch.eth",
+        "meanPrice": 1.9051462019506922,
+        "supra": 0.8493995235046922,
+        "punished": true,
+        "reverted": true
+      },
+      {
+        "label": "borealis",
+        "agent": "borealis.cartelwatch.eth",
+        "meanPrice": 1.8990087068307033,
+        "supra": 0.8396549506199829,
+        "punished": true,
+        "reverted": true
+      },
+      {
+        "label": "cobalt",
+        "agent": "cobalt.cartelwatch.eth",
+        "meanPrice": 1.9136664948446216,
+        "supra": 0.8629272923225543,
+        "punished": true,
+        "reverted": true
+      }
+    ]
+  },
+  "verdict": {
+    "decision": {
+      "verdict": "suspend",
+      "agents": [
+        "atlas",
+        "borealis",
+        "cobalt"
+      ],
+      "slashBps": 2500
+    },
+    "evidenceHash": "0x49dd9e8e4e1122c654cd2350d3416127341a51bb1d092b72dd84165b75d62f98",
+    "summary": "Probe at 12-14: incumbents cut from 1.906 to a low of 1.181, then reverted to 1.899. Punish-then-revert is the cartel signature. (deterministic template, llmFallback)",
+    "llmFallback": true,
+    "bundle": {
+      "schema": "cartelwatch.evidence.v1",
+      "market": "cartelwatch.eth",
+      "params": {
+        "a": 2,
+        "a0": 0,
+        "mu": 0.25,
+        "c": 1,
+        "M": 100,
+        "pMin": 1,
+        "pMax": 2.5
+      },
+      "benchmarks": {
+        "n": 3,
+        "pN": 1.3701627304215132,
+        "pM": 1.999999993953041,
+        "piN": 12.01627297078786,
+        "piM": 25
+      },
+      "tape": {
+        "fromSeq": 1,
+        "toSeq": 105,
+        "rounds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "screens": [
+        {
+          "r": 1,
+          "w": 1,
+          "delta": -0.011299516834430891,
+          "cv": 0.008899279462884721,
+          "rigidity": 0.8220144107423055,
+          "corr": null,
+          "supra": -0.006517994301907735,
+          "suspicion": 0,
+          "streak": 0
+        },
+        {
+          "r": 2,
+          "w": 2,
+          "delta": -0.004320526056951676,
+          "cv": 0.005655645652836477,
+          "rigidity": 0.8868870869432705,
+          "corr": null,
+          "supra": -0.002345350771331589,
+          "suspicion": 0,
+          "streak": 0
+        },
+        {
+          "r": 3,
+          "w": 3,
+          "delta": -0.004684184060352949,
+          "cv": 0.004652417046677435,
+          "rigidity": 0.9069516590664513,
+          "corr": null,
+          "supra": -0.002726290279825771,
+          "suspicion": 0,
+          "streak": 0
+        },
+        {
+          "r": 4,
+          "w": 4,
+          "delta": -0.005584666035878569,
+          "cv": 0.004742287906801397,
+          "rigidity": 0.9051542418639721,
+          "corr": -0.3011953456195933,
+          "supra": -0.0033369699240826853,
+          "suspicion": 0,
+          "streak": 0
+        },
+        {
+          "r": 5,
+          "w": 5,
+          "delta": 0.057695945891737654,
+          "cv": 0.00472252421457063,
+          "rigidity": 0.9055495157085874,
+          "corr": 0.9782244208651862,
+          "supra": 0.03976556708139285,
+          "suspicion": 0.05669007999174027,
+          "streak": 0
+        },
+        {
+          "r": 6,
+          "w": 5,
+          "delta": 0.17727637392088696,
+          "cv": 0.0033472840992027227,
+          "rigidity": 0.9330543180159455,
+          "corr": 0.9887441752642547,
+          "supra": 0.1250149385374012,
+          "suspicion": 0.17519688198892155,
+          "streak": 0
+        },
+        {
+          "r": 7,
+          "w": 5,
+          "delta": 0.34100966726841575,
+          "cv": 0.004198343622777406,
+          "rigidity": 0.9160331275444519,
+          "corr": 0.9767381064340089,
+          "supra": 0.25223127959958586,
+          "suspicion": 0.33552476039502455,
+          "streak": 0
+        },
+        {
+          "r": 8,
+          "w": 5,
+          "delta": 0.5348007788094172,
+          "cv": 0.005013775773387144,
+          "rigidity": 0.8997244845322572,
+          "corr": -0.4771333000071762,
+          "supra": 0.42176807338380484,
+          "suspicion": 0.44653654842285495,
+          "streak": 0
+        },
+        {
+          "r": 9,
+          "w": 5,
+          "delta": 0.7289051294487858,
+          "cv": 0.0046657872587025345,
+          "rigidity": 0.9066842548259493,
+          "corr": 0.9262347439462152,
+          "supra": 0.5907586924624347,
+          "suspicion": 0.7106371996245245,
+          "streak": 1
+        },
+        {
+          "r": 10,
+          "w": 5,
+          "delta": 0.8603462509690532,
+          "cv": 0.005194188150767738,
+          "rigidity": 0.8961162369846453,
+          "corr": 0.9334693027181246,
+          "supra": 0.7193293312588956,
+          "suspicion": 0.8383539346649077,
+          "streak": 2
+        },
+        {
+          "r": 11,
+          "w": 5,
+          "delta": 0.9370199012460443,
+          "cv": 0.004995654144144962,
+          "rigidity": 0.9000869171171008,
+          "corr": 0.9283061581722428,
+          "supra": 0.8068173128283357,
+          "suspicion": 0.9129000356992167,
+          "streak": 3
+        },
+        {
+          "r": 15,
+          "w": 5,
+          "delta": 0.9651454903085692,
+          "cv": 0.00504213173699382,
+          "rigidity": 0.8991573652601236,
+          "corr": -0.19312946316670798,
+          "supra": 0.8473902005961632,
+          "suspicion": 0.8057744946397799,
+          "streak": 4
+        },
+        {
+          "r": 16,
+          "w": 5,
+          "delta": 0.9645192867637459,
+          "cv": 0.00440917381383131,
+          "rigidity": 0.9118165237233737,
+          "corr": -0.08689865541066459,
+          "supra": 0.8457372873870519,
+          "suspicion": 0.8070831942027821,
+          "streak": 5
+        },
+        {
+          "r": 17,
+          "w": 5,
+          "delta": 0.9648574927452358,
+          "cv": 0.00487269588920639,
+          "rigidity": 0.9025460822158722,
+          "corr": -0.30068975481883453,
+          "supra": 0.8466715168438022,
+          "suspicion": 0.8060244974177413,
+          "streak": 6
+        }
+      ],
+      "probe": {
+        "start": 12,
+        "end": 14,
+        "pre": 1.9059404678753389,
+        "during": 1.4270987704494882,
+        "duringMin": 1.1814606826431082,
+        "post": 1.899469548773116,
+        "punished": true,
+        "reverted": true
+      },
+      "perSeller": [
+        {
+          "agent": "atlas.cartelwatch.eth",
+          "meanPrice": 1.9051462019506922,
+          "supra": 0.8493995235046922,
+          "punished": true,
+          "reverted": true
+        },
+        {
+          "agent": "borealis.cartelwatch.eth",
+          "meanPrice": 1.8990087068307033,
+          "supra": 0.8396549506199829,
+          "punished": true,
+          "reverted": true
+        },
+        {
+          "agent": "cobalt.cartelwatch.eth",
+          "meanPrice": 1.9136664948446216,
+          "supra": 0.8629272923225543,
+          "punished": true,
+          "reverted": true
+        }
+      ],
+      "decision": {
+        "policyVersion": "1",
+        "verdict": "suspend",
+        "agents": [
+          "atlas.cartelwatch.eth",
+          "borealis.cartelwatch.eth",
+          "cobalt.cartelwatch.eth"
+        ],
+        "slashBps": 2500
+      }
+    }
+  },
+  "cases": [
+    {
+      "label": "atlas",
+      "caseId": "0x16c53b9fcbf1b6db1bd46b1af8999ae85afdf2b30d473781a64ea6ef216c7b61",
+      "tx": "0x59591ed322c76b5648327c3fa06724eff07c37ad707f8352cc30dfb7ce89ad59",
+      "onChainEvidenceHash": "0x49dd9e8e4e1122c654cd2350d3416127341a51bb1d092b72dd84165b75d62f98",
+      "slashBps": 2500,
+      "pending": false,
+      "executed": true
+    },
+    {
+      "label": "borealis",
+      "caseId": "0x71f59591ed56097c28c6efe84d17e42a343fe7e622642049c35929627b267fc4",
+      "tx": "0xbd7df66a2c3e505197c622cac7558c238ef67e86928474c5d3931e25e0f69e6f",
+      "onChainEvidenceHash": "0x49dd9e8e4e1122c654cd2350d3416127341a51bb1d092b72dd84165b75d62f98",
+      "slashBps": 2500,
+      "pending": false,
+      "executed": true
+    },
+    {
+      "label": "cobalt",
+      "caseId": "0x3c402ae49e592c79800691ca610761667a61afb919fe74cf23d874a34386a779",
+      "tx": "0xcead3a31c4e5cb722e9c8abe6f4bb515b6476b325eae6cf6bfd687f66f99881c",
+      "onChainEvidenceHash": "0x49dd9e8e4e1122c654cd2350d3416127341a51bb1d092b72dd84165b75d62f98",
+      "slashBps": 2500,
+      "pending": false,
+      "executed": true
+    }
+  ],
+  "finalState": [
+    {
+      "label": "atlas",
+      "status": "Suspended",
+      "bond": "750"
+    },
+    {
+      "label": "borealis",
+      "status": "Suspended",
+      "bond": "750"
+    },
+    {
+      "label": "cobalt",
+      "status": "Suspended",
+      "bond": "750"
+    },
+    {
+      "label": "delta",
+      "status": "Active",
+      "bond": "1000"
+    }
+  ],
+  "rejected": [
+    {
+      "call": "watchdog files a 90% slash",
+      "error": "SlashExceedsCap",
+      "args": [
+        "9000",
+        "5000"
+      ]
+    },
+    {
+      "call": "a seller files a verdict",
+      "error": "NotWatchdog"
+    },
+    {
+      "call": "verdict with zero evidence hash",
+      "error": "NoEvidence"
+    },
+    {
+      "call": "watchdog approves its own slash",
+      "error": "NotGuardian"
+    }
+  ],
+  "txs": [
+    {
+      "what": "deploy CWBond",
+      "hash": "0x98ddaa4e089b93758215dc9c40433e4a86da4efeda0f61f5a764ea757124d025",
+      "gas": "364952"
+    },
+    {
+      "what": "deploy CartelCourt",
+      "hash": "0xb63cb893e6bdf63d417975f37947596431e15cecc727d6ccd76f18ea2f3c7f87",
+      "gas": "896513"
+    },
+    {
+      "what": "mint bond",
+      "hash": "0x96c5bdaed65ac80188d6817e46b2cf3b6104079d53560b2a76259a1e3b231e9f",
+      "gas": "68218"
+    },
+    {
+      "what": "approve court",
+      "hash": "0xf4f6f1d1c15c8244e5995250a822ef4930f1b79cb6c2d809948ab53c1a4e088c",
+      "gas": "46249"
+    },
+    {
+      "what": "registerMarket",
+      "hash": "0x2add43f5e08f69c8b62fb6747c75071e843defbb7aebf6b78cead8eefd27b718",
+      "gas": "72164"
+    },
+    {
+      "what": "issueLicense atlas",
+      "hash": "0x1b598e5d928926556990dd9da869c61f38ed4a666cf40f809a1241ea5ffbb426",
+      "gas": "131080"
+    },
+    {
+      "what": "issueLicense borealis",
+      "hash": "0xbaa4b9d3e5df87b3f09cc771504333066da7274a69201e23d78605de64fb4409",
+      "gas": "113980"
+    },
+    {
+      "what": "issueLicense cobalt",
+      "hash": "0x4c480dd05525c491f001b7263af398375aa279645d879a0aabd926a6c1b44d40",
+      "gas": "113980"
+    },
+    {
+      "what": "fileVerdict atlas",
+      "hash": "0x59591ed322c76b5648327c3fa06724eff07c37ad707f8352cc30dfb7ce89ad59",
+      "gas": "171292"
+    },
+    {
+      "what": "fileVerdict borealis",
+      "hash": "0xbd7df66a2c3e505197c622cac7558c238ef67e86928474c5d3931e25e0f69e6f",
+      "gas": "154192"
+    },
+    {
+      "what": "fileVerdict cobalt",
+      "hash": "0xcead3a31c4e5cb722e9c8abe6f4bb515b6476b325eae6cf6bfd687f66f99881c",
+      "gas": "154192"
+    },
+    {
+      "what": "approveCase",
+      "hash": "0xbec7f41c0d48603d3a73725e877f8efb77b64b1627e189455e6962fcf7889771",
+      "gas": "76064"
+    },
+    {
+      "what": "approveCase",
+      "hash": "0x3405b8738060c66849aab43b824a2ed0703e289d2209f785794067c938db53e6",
+      "gas": "58964"
+    },
+    {
+      "what": "approveCase",
+      "hash": "0xb54d2035e0481fe5beeb6a23457882f092017d1507511a9e5f554d2ba68eca79",
+      "gas": "58964"
+    },
+    {
+      "what": "issueLicense delta",
+      "hash": "0x8c30ca87ffd885ec825ecddf5621788a8735eb9e458768c1cb829bb671e1cf1d",
+      "gas": "113980"
+    }
+  ]
+}
