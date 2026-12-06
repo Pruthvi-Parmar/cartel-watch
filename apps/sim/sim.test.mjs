@@ -29,6 +29,14 @@ test("competitive control: no probe and no verdict", async () => {
   assert.ok(max <= 0.2, `max suspicion ${max}`);
 });
 
+test("sticky-high prices without retaliation: probe runs but nobody is suspended", async () => {
+  const { watchdog, chain } = await run("sticky-high");
+  assert.ok(watchdog.probe, "high suspicion still launches a probe");
+  assert.equal(watchdog.probeStats.retaliationSignature, false);
+  assert.equal(watchdog.verdict, null);
+  for (const l of INCUMBENTS) assert.equal(await chain.statusOf(l), "Active");
+});
+
 test("evidence hash is deterministic and key-order independent", () => {
   assert.equal(canonicalize({ b: 1, a: [1.23456789, true] }), '{"a":[1.234568,true],"b":1}');
   assert.equal(evidenceHash({ x: 1, y: 2 }), evidenceHash({ y: 2, x: 1 }));

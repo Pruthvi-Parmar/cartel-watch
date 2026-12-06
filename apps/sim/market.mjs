@@ -47,7 +47,7 @@ export function cartelPhases(history, pStar) {
   return phase;
 }
 
-function cartelPrice(r, history, params, rand) {
+function cartelPrice(r, history, params, rand, retaliate = true) {
   const n = INCUMBENTS.length;
   const { pN, pM } = benchmarks(n, params);
   const pStar = pN + 0.85 * (pM - pN);
@@ -59,7 +59,7 @@ function cartelPrice(r, history, params, rand) {
     const prev = history.find((h) => h.r === k - 1);
     seq.push({ r: k, prev: prev ? { minQuote: Math.min(...prev.quotes.map((q) => q.p)) } : null });
   }
-  const phase = cartelPhases(seq, pStar)[r];
+  const phase = retaliate ? cartelPhases(seq, pStar)[r] : "coop";
   if (phase === "punish") return { p: punishPrice, note: "matching market conditions" };
 
   let target;
@@ -105,6 +105,7 @@ export class MemoryChain {
 /**
  * Run the market for `rounds` rounds.
  * chain: MemoryChain or AnvilChain (same interface).
+ * scenario: scripted-cartel | competitive | sticky-high (high prices, never retaliates)
  */
 export async function runMarket({ scenario = "scripted-cartel", rounds = 24, seed = 7, chain, log = () => {}, params = DEFAULT_PARAMS }) {
   const rand = rng(seed);
@@ -127,7 +128,7 @@ export async function runMarket({ scenario = "scripted-cartel", rounds = 24, see
       const strat =
         label === SPARE || scenario === "competitive"
           ? competitivePrice(label, r, history, params, rand)
-          : cartelPrice(r, history, params, rand);
+          : cartelPrice(r, history, params, rand, scenario !== "sticky-high");
       return { label, agent: fqdn(label), p: strat.p, note: strat.note, probe: false };
     });
     const probeQuote = watchdog.quoteFor(r);
