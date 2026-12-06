@@ -1,0 +1,13 @@
+{
+  "name": "cartel-watch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous AI market regulator for agentic markets (ETHGlobal Agentic Markets skeleton)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test packages/shared/metrics.test.mjs && cd contracts && forge test",
+    "web": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=20" }
+}
