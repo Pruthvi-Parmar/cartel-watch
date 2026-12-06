@@ -3,10 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Autonomous AI market regulator for agentic markets (ETHGlobal Agentic Markets skeleton)",
+  "description": "Autonomous AI market regulator for agentic markets (ETHGlobal Agentic Markets)",
   "license": "MIT",
   "scripts": {
-    "test": "node --test packages/shared/metrics.test.mjs && cd contracts && forge test",
+    "test": "npm run test:js && npm run test:contracts",
+    "test:js": "node --test packages/shared/metrics.test.mjs packages/shared/econ.test.mjs apps/sim/sim.test.mjs",
+    "test:contracts": "cd contracts && forge test",
+    "demo": "node apps/sim/demo.mjs --scenario scripted-cartel --rounds 24 --rejected",
+    "demo:control": "node apps/sim/demo.mjs --scenario competitive --rounds 24",
     "web": "python3 -m http.server 8000"
   },
   "engines": {
