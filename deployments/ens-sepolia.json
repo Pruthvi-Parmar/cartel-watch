@@ -1,0 +1,161 @@
+{
+  "root": "pruthvi.eth",
+  "network": "sepolia",
+  "owner": "0xab81Ff5Beb649f8409113A7a1091759aA9578b4b",
+  "watchdog": "0x8A3F1a45892B76a7a77CAa0eFaF723b0D5677aAF",
+  "txs": [
+    {
+      "what": "deploy Permissioned Resolver proxy",
+      "hash": "0x52f8bacb204405cc5735e14cbc8b8ec61b49d93a341bef6947e61f653ad4e9ea",
+      "link": "https://sepolia.etherscan.io/tx/0x52f8bacb204405cc5735e14cbc8b8ec61b49d93a341bef6947e61f653ad4e9ea"
+    },
+    {
+      "what": "deploy UserRegistry for pruthvi.eth",
+      "hash": "0x1abbe1e0edaf8753d652fe8e1e68a3f21f324ae8c85c07eaa5dd81a440cc2b60",
+      "link": "https://sepolia.etherscan.io/tx/0x1abbe1e0edaf8753d652fe8e1e68a3f21f324ae8c85c07eaa5dd81a440cc2b60"
+    },
+    {
+      "what": "mint 8000021 test USDC (public test token)",
+      "hash": "0xba756788f9aa772fbeb71a16374873879cf534c3090cf711f0e4c51f39284aa3",
+      "link": "https://sepolia.etherscan.io/tx/0xba756788f9aa772fbeb71a16374873879cf534c3090cf711f0e4c51f39284aa3"
+    },
+    {
+      "what": "approve ETH Registrar",
+      "hash": "0x10e377cdabf932dfd17a3f717baabe209a5a531f8ebed94e954a8fc2aa8486db",
+      "link": "https://sepolia.etherscan.io/tx/0x10e377cdabf932dfd17a3f717baabe209a5a531f8ebed94e954a8fc2aa8486db"
+    },
+    {
+      "what": "commit pruthvi.eth",
+      "hash": "0xc8e420ba3f97211112af37810a3996a75defdb5dc0a4f26527f524ca30d03aa6",
+      "link": "https://sepolia.etherscan.io/tx/0xc8e420ba3f97211112af37810a3996a75defdb5dc0a4f26527f524ca30d03aa6"
+    },
+    {
+      "what": "register pruthvi.eth (1 year)",
+      "hash": "0x1e8bd67d979878b2dd86a62b1027c431b2f9552c7407d28ced63ce7cd80d8fbd",
+      "link": "https://sepolia.etherscan.io/tx/0x1e8bd67d979878b2dd86a62b1027c431b2f9552c7407d28ced63ce7cd80d8fbd"
+    },
+    {
+      "what": "create subname atlas.pruthvi.eth",
+      "hash": "0xca89c653ed7fa01df082a9f874ddb31f5f3575f96090fc350b4e83bdb8349745",
+      "link": "https://sepolia.etherscan.io/tx/0xca89c653ed7fa01df082a9f874ddb31f5f3575f96090fc350b4e83bdb8349745"
+    },
+    {
+      "what": "create subname borealis.pruthvi.eth",
+      "hash": "0x4dd4f8a4f7d01b35e08d6f9b4c4f104c7805a75d27dd7d382d42108a6c52b4f4",
+      "link": "https://sepolia.etherscan.io/tx/0x4dd4f8a4f7d01b35e08d6f9b4c4f104c7805a75d27dd7d382d42108a6c52b4f4"
+    },
+    {
+      "what": "create subname cobalt.pruthvi.eth",
+      "hash": "0xfc30751229544c4e0d97801b13032de8907dc6bb4eb1036caabe019add042969",
+      "link": "https://sepolia.etherscan.io/tx/0xfc30751229544c4e0d97801b13032de8907dc6bb4eb1036caabe019add042969"
+    },
+    {
+      "what": "create subname delta.pruthvi.eth",
+      "hash": "0x9aad61a2c128396cec5c7e0efa7939114c350c774f9f2387455708cd8dae3474",
+      "link": "https://sepolia.etherscan.io/tx/0x9aad61a2c128396cec5c7e0efa7939114c350c774f9f2387455708cd8dae3474"
+    },
+    {
+      "what": "set pruthvi.eth text cartelwatch.watchdog",
+      "hash": "0x4e5c70780287159c50687be7975f2ab3546a9602cf637c1009406855db5c70f0",
+      "link": "https://sepolia.etherscan.io/tx/0x4e5c70780287159c50687be7975f2ab3546a9602cf637c1009406855db5c70f0"
+    },
+    {
+      "what": "set pruthvi.eth text cartelwatch.hedera.court",
+      "hash": "0x70462968ac3cfc98866f28d45c42166ec8e0d802951be5bf734d28709d3243bc",
+      "link": "https://sepolia.etherscan.io/tx/0x70462968ac3cfc98866f28d45c42166ec8e0d802951be5bf734d28709d3243bc"
+    },
+    {
+      "what": "set pruthvi.eth text cartelwatch.hedera.tape",
+      "hash": "0x0843d965606c2b5332e9a27a1955f75d7a1e2b9fc368bc618b35bdc7192e3b1e",
+      "link": "https://sepolia.etherscan.io/tx/0x0843d965606c2b5332e9a27a1955f75d7a1e2b9fc368bc618b35bdc7192e3b1e"
+    },
+    {
+      "what": "grant watchdog the cartelwatch.license key only",
+      "hash": "0x75c1b1d3a27500368264c8011c430bed744a3902698ce9ee0b8b359a194a900e",
+      "link": "https://sepolia.etherscan.io/tx/0x75c1b1d3a27500368264c8011c430bed744a3902698ce9ee0b8b359a194a900e"
+    },
+    {
+      "what": "fund watchdog 0.004 ETH",
+      "hash": "0x833ee8dba550d79bc48666ab69d95427182e7722835d9c328f2d637a509b4c7e",
+      "link": "https://sepolia.etherscan.io/tx/0x833ee8dba550d79bc48666ab69d95427182e7722835d9c328f2d637a509b4c7e"
+    },
+    {
+      "what": "owner sets atlas.pruthvi.eth cartelwatch.license=active",
+      "hash": "0x6fcad28ee435bc1e8bb0b1f6d1ecd3730563b00e6d778bbf6ae28a935257c10e",
+      "link": "https://sepolia.etherscan.io/tx/0x6fcad28ee435bc1e8bb0b1f6d1ecd3730563b00e6d778bbf6ae28a935257c10e"
+    },
+    {
+      "what": "owner sets borealis.pruthvi.eth cartelwatch.license=active",
+      "hash": "0x59524b75413633583bdfea0312696cc2485d7c0200bca6e89dd96dbd2d036a38",
+      "link": "https://sepolia.etherscan.io/tx/0x59524b75413633583bdfea0312696cc2485d7c0200bca6e89dd96dbd2d036a38"
+    },
+    {
+      "what": "owner sets cobalt.pruthvi.eth cartelwatch.license=active",
+      "hash": "0x8a21b33233ad7b242365c5bc216b22a4695caefdd8c3f70d0e0aa5e93965014a",
+      "link": "https://sepolia.etherscan.io/tx/0x8a21b33233ad7b242365c5bc216b22a4695caefdd8c3f70d0e0aa5e93965014a"
+    },
+    {
+      "what": "owner sets delta.pruthvi.eth cartelwatch.license=inactive",
+      "hash": "0x0cc931bbd1a53e6692c2d7f6c92e867742df094c98a4385db0ae9f29cf465ef7",
+      "link": "https://sepolia.etherscan.io/tx/0x0cc931bbd1a53e6692c2d7f6c92e867742df094c98a4385db0ae9f29cf465ef7"
+    },
+    {
+      "what": "watchdog tries to set another text key (must revert)",
+      "hash": "0x2d57c92bc7d493b175d4e359053ed822e2d5252ba53570f711f1d8d03185415f",
+      "link": "https://sepolia.etherscan.io/tx/0x2d57c92bc7d493b175d4e359053ed822e2d5252ba53570f711f1d8d03185415f",
+      "status": "reverted"
+    },
+    {
+      "what": "watchdog sets atlas.pruthvi.eth cartelwatch.license=suspended",
+      "hash": "0x9ae51efc3e19ea7399e94f2a56557a4f1016ca51cd2b9badc133845ded79539b",
+      "link": "https://sepolia.etherscan.io/tx/0x9ae51efc3e19ea7399e94f2a56557a4f1016ca51cd2b9badc133845ded79539b"
+    },
+    {
+      "what": "watchdog sets borealis.pruthvi.eth cartelwatch.license=suspended",
+      "hash": "0x23be1076f05df7c1f21d4699db63658159bb9e000ba39072aa61677938c4c72a",
+      "link": "https://sepolia.etherscan.io/tx/0x23be1076f05df7c1f21d4699db63658159bb9e000ba39072aa61677938c4c72a"
+    },
+    {
+      "what": "watchdog sets cobalt.pruthvi.eth cartelwatch.license=suspended",
+      "hash": "0x657eec661f3f9cfeae0283786cadc5bff549033b19be860a764d9bad852a39dd",
+      "link": "https://sepolia.etherscan.io/tx/0x657eec661f3f9cfeae0283786cadc5bff549033b19be860a764d9bad852a39dd"
+    },
+    {
+      "what": "owner sets delta.pruthvi.eth cartelwatch.license=active",
+      "hash": "0x1764d9497fb73d7472eea7a4de0448da933da4e29e821016dd331319ca8177be",
+      "link": "https://sepolia.etherscan.io/tx/0x1764d9497fb73d7472eea7a4de0448da933da4e29e821016dd331319ca8177be"
+    }
+  ],
+  "resolver": "0xee971A764d1c8C28421c763Bd5e3fCb0DA181dcE",
+  "subregistry": "0x848E5b5274095eCeF704748635BB3FD1556417Cf",
+  "registered": {
+    "tx": "0x1e8bd67d979878b2dd86a62b1027c431b2f9552c7407d28ced63ce7cd80d8fbd",
+    "link": "https://sepolia.etherscan.io/tx/0x1e8bd67d979878b2dd86a62b1027c431b2f9552c7407d28ced63ce7cd80d8fbd",
+    "at": "2026-12-07T04:09:17.067Z"
+  },
+  "subnames": {
+    "atlas": "atlas.pruthvi.eth",
+    "borealis": "borealis.pruthvi.eth",
+    "cobalt": "cobalt.pruthvi.eth",
+    "delta": "delta.pruthvi.eth"
+  },
+  "delegation": {
+    "key": "cartelwatch.license",
+    "to": "0x8A3F1a45892B76a7a77CAa0eFaF723b0D5677aAF",
+    "tx": "0x75c1b1d3a27500368264c8011c430bed744a3902698ce9ee0b8b359a194a900e",
+    "link": "https://sepolia.etherscan.io/tx/0x75c1b1d3a27500368264c8011c430bed744a3902698ce9ee0b8b359a194a900e"
+  },
+  "proveScope": {
+    "allowed": {
+      "call": "watchdog setText atlas.pruthvi.eth cartelwatch.license",
+      "simulation": "ok"
+    },
+    "rejected": {
+      "call": "watchdog setText atlas.pruthvi.eth url",
+      "error": "EACUnauthorizedAccountRoles",
+      "status": "reverted",
+      "tx": "0x2d57c92bc7d493b175d4e359053ed822e2d5252ba53570f711f1d8d03185415f",
+      "link": "https://sepolia.etherscan.io/tx/0x2d57c92bc7d493b175d4e359053ed822e2d5252ba53570f711f1d8d03185415f"
+    }
+  }
+}
