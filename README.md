@@ -31,7 +31,7 @@ On testnet one funded operator account (`0.0.11764797`) acts as deployer, guardi
 
 Everything in this section was built **after** the ETHGlobal deadline, on the `post-hackathon` branch. The submitted version is `main`.
 
-**Status: code is written and dry-run, but nothing below has run on a public testnet yet.** Both paths need test funds first.
+**Status (Dec 7, 2026): ENS has run live on Sepolia (links below). Tachi is written and dry-run against live Signet, waiting on signet VTXOs.**
 
 ### Tachi Bitcoin Signet (`--network tachi`)
 - `apps/sim/tachi.mjs` follows the Tachi EVM guide: simulate with `evmCall`, cap gas at Tachi's 1,000,000 per tx, pay gas from the key's spendable VTXOs, sign with BIP-340 Schnorr, and require `receipt.status === 1`. Txs are serialised per key and `evmCall` is throttled under its rate limit.
@@ -44,6 +44,14 @@ Everything in this section was built **after** the ETHGlobal deadline, on the `p
 - It deploys a per-account Permissioned Resolver and a UserRegistry, then creates `atlas`, `borealis`, `cobalt` and `delta` subnames with a `cartelwatch.license` text record.
 - The watchdog key is granted **only** the `cartelwatch.license` text key (Enhanced Access Control `grantSetterRoles`). `npm run ens:prove-scope` shows that setting the license is allowed and that setting any other key reverts with `EACUnauthorizedAccountRoles`.
 - `npm run demo:ens`: buyers read each seller's license through the Universal Resolver before every trade. After each on-chain verdict the watchdog sets it to `suspended`, and when `delta` is licensed the owner sets it to `active`.
+- **Live on Sepolia** (run on Dec 7, 2026; records in `deployments/ens-sepolia.json`):
+  - Name: https://sepolia.app.ens.domains/pruthvi.eth, with subnames `atlas`, `borealis`, `cobalt`, `delta`.
+  - `register pruthvi.eth`: https://sepolia.etherscan.io/tx/0x1e8bd67d979878b2dd86a62b1027c431b2f9552c7407d28ced63ce7cd80d8fbd
+  - Watchdog granted only the `cartelwatch.license` key: https://sepolia.etherscan.io/tx/0x75c1b1d3a27500368264c8011c430bed744a3902698ce9ee0b8b359a194a900e
+  - Scope proof, rejected on-chain (`EACUnauthorizedAccountRoles`): https://sepolia.etherscan.io/tx/0x2d57c92bc7d493b175d4e359053ed822e2d5252ba53570f711f1d8d03185415f
+  - Watchdog suspends `atlas` after the verdict: https://sepolia.etherscan.io/tx/0x9ae51efc3e19ea7399e94f2a56557a4f1016ca51cd2b9badc133845ded79539b
+  - Current records: atlas, borealis and cobalt = `suspended`; delta = `active` (read back through the Universal Resolver).
+  - In this run the ENS writes are on Sepolia; `CartelCourt` itself ran on a local anvil chain (the Hedera testnet run of the court is linked above).
 - Dry run: the full setup, scope proof and `demo:ens` ran against a local anvil fork of Sepolia. Each step simulated fine on live Sepolia.
 - To run it: `npm run ens:key` prints the owner address. Send it about 0.02 Sepolia ETH (gas is currently well under 1 gwei), then `npm run ens:setup`, `npm run ens:prove-scope` and `npm run demo:ens`.
 
